@@ -17,7 +17,7 @@ Welcome to the official website of Maa Sarswati Pvt. Ltd.. Click on any of the l
 
 ## Contact Information 📞
 - **Address:**  Nawada, Bihar - 805112
-- **Phone:** +91 9661472916
+- **Phone:** +91 8434109055
 - **Email:** contact@maasarswati.com
 
 ## Quick Access QR Code
