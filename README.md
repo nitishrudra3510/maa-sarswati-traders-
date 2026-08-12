@@ -1,6 +1,6 @@
-# Maa Sarswati Traders Website
+# Maa Sarswati Pvt. Ltd. Website
 
-Welcome to the official website of Maa Sarswati Traders. Click on any of the links below to access different sections of our website.
+Welcome to the official website of Maa Sarswati Pvt. Ltd.. Click on any of the links below to access different sections of our website.
 
 ## Quick Links 🔗
 
@@ -16,9 +16,9 @@ Welcome to the official website of Maa Sarswati Traders. Click on any of the lin
 - [Sign Up](https://nitishrudra3510.github.io/maa-sarswati-traders/auth/signup.html)
 
 ## Contact Information 📞
-- **Address:** Traupur, Narhat, Nawada, Bihar - 805112
+- **Address:**  Nawada, Bihar - 805112
 - **Phone:** +91 9661472916
-- **Email:** maasarswatitraders3510@gmail.com
+- **Email:** contact@maasarswati.com
 
 ## Quick Access QR Code
 Scan this QR code to visit our website on your mobile device:
@@ -49,7 +49,7 @@ https://nitishrudra3510.github.io/maa-sarswati-traders/
 
 ## Repository Structure
 ```
-maa-sarswati-traders/
+maa-sarswati-Pvt. Ltd./
 ├── index.html          # Main website file
 ├── styles.css          # Website styles
 ├── script.js           # Website scripts
