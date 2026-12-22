@@ -125,3 +125,15 @@ Design A (Harvest) is the direction for the whole site. Design B (Industrial) is
 - Step 2 says "checked and kept in our store". Please confirm it is true.
 - Hindi words on colour blocks (खरीद, भंडार, लोड, डिलीवरी) are mine; please check them.
 - Not tested yet: screenshots and Playwright (skipped on request).
+
+## Front page, sections 5 and 6: Who we serve, Sell your crop (done)
+
+**Built** (`WhoWeServe.tsx`, `SellYourCrop.tsx`, hover zoom in `front.css`)
+- Who we serve: pale green section, 5 photo tiles (Farmers, Businesses, Builders, Shops, Families) with dark green overlay, one short line and one action. Farmers: "Sell your crop"; others: "Ask for a rate". Each opens WhatsApp with its own message (same `company.whatsappHref`). Desktop: uneven grid. Phone: one large tile, then two per row. Slow photo zoom on hover, off under reduced motion.
+- Sell your crop: full-width wheat-field photo, dark green overlay, Hindi and English headline, one line, marigold WhatsApp button, mask reveal (existing `data-mask`).
+- No photo is used in two neighbouring sections. No numbers or claims added.
+
+**Owner to check**
+- `shop-front.jpg` and `pulses-closeup.jpg` are assumed to match "Shops" and "Families". Please look at them.
+- Tile lines and the Hindi headline "अपनी फसल बेचें" are my wording; please confirm.
+- Not tested yet: screenshots and Playwright (skipped on request).

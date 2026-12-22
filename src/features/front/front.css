@@ -174,3 +174,14 @@
   }
   .fs-num { color: var(--color-marigold); }
 }
+
+/* Who we serve: the photo zooms slowly on hover. Not under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ws-photo {
+    transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .ws-tile:hover .ws-photo,
+  .ws-tile:focus-visible .ws-photo {
+    transform: scale(1.08);
+  }
+}
