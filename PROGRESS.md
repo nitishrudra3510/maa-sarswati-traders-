@@ -225,3 +225,14 @@ Screenshots are in `review/` (ignored by git).
 - After saving: the real MS number is shown and the list and answers are cleared. If saving fails or the limit is hit: everything is kept and a WhatsApp link with the list is offered. Logs hold only an error code, never a phone number.
 - Not built: email (the function queues a `new_enquiry` row in `email_queue`; nothing sends it yet).
 - Tests `tests/e2e/quote.spec.ts`: full form with refresh, wrong phone, sending twice, honeypot, phone limit (6th refused), IP limit (21st refused), save failure with WhatsApp. Test enquiries use the name TEST and are deleted after each test. Menu test updated for `/quote`.
+
+## Admin login and enquiries (done)
+- `/admin/login`: email and password through Supabase Auth, no signup link. One text for wrong email, wrong password and non-staff ("The email or password is not correct."). `use_limit`: 8 tries per 15 minutes per email, 30 per IP (keys are HMAC hashes). Log out button in the admin header.
+- `src/lib/auth.ts`: `requireStaff()` and `requireOwner()` (server-only; check Supabase Auth and the `profiles` role). Called first in every admin page and every admin server action. `requireOwner` is ready but nothing uses it yet.
+- `/admin`: counts for new, contacted, quotation sent, converted, closed, and the latest 10. `/admin/enquiries`: search (MS number, name, phone), status and date filter, 25 per page, all in the URL. `/admin/enquiries/[id]`: customer, items, Call and WhatsApp, status, assign staff, call-again date, notes, history from `change_log`.
+- Reads and edits use the signed-in user's client (`requireStaff().db`), never the secret key, so `change_log.actor_id` is the staff member. The secret-key client is used only for the login limit.
+- `src/proxy.ts` (admin only) refreshes the session and sends `X-Robots-Tag: noindex` and `no-store`. Admin layout has `robots: noindex`; `robots.txt` disallows `/admin`. No admin link in `menu.ts`.
+- Design: plain Harvest colours, no animation; phone shows enquiry cards, from 768 px a table.
+- History shows status and assignment changes only (that is what the database trigger logs). Call-again date changes are not in history; notes show their own time and author.
+- Tests `tests/e2e/admin.spec.ts`: visitor and customer blocked from pages, a customer's own session gets no data and no edits, a visitor posting the status form changes nothing, staff search/filter/status/assign/date/note, history shows the change, `change_log.actor_id` is the staff user, sign-in limit. Test users and the test enquiry are created and deleted by the test; the owner's account and TEST enquiry are never touched. All 102 tests pass; type check, lint and build pass.
+- Not checked in this step: no screenshots (as asked). The owner account must have `role = 'owner'` in `profiles` to sign in.
