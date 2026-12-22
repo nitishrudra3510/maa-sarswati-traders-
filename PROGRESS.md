@@ -207,3 +207,12 @@ Screenshots are in `review/` (ignored by git).
 - States: loading (`loading.tsx`), error (page and `error.tsx`), "No product found". Cards are shared with the front page (`components/site/ProductCard.tsx`); no product page links yet.
 - Menu: "Products" now goes to `/products`; front page has "See all products". `FrontHeader` takes `solid` for pages without a hero.
 - Tests: `tests/e2e/products.spec.ts` (gehu, गेहूं, khad, two filters, Clear all, phone sheet, direct filtered link, no product found). All 70 tests pass; type check, lint and build pass. No screenshots taken, as asked.
+
+## /products/[slug] (done)
+- Product page in the Harvest design, from Supabase: breadcrumb (Products / division / name), photo or colour block with the Hindi name, Hindi and English names, summary, "Sold in" units, "Ask today's rate" on WhatsApp.
+- Shown only if the database has it: description, specs (label/value list in `products.specs`), extra photos (`product_images`, public bucket `product-images`; Supabase host added to `next.config.ts` image settings) and published rates (`rates.is_published`). Nothing is invented.
+- "More from this division": up to 4 other visible products of the same division.
+- Unknown or hidden slug: friendly 404 (`[slug]/not-found.tsx`) with a link to `/products`.
+- Title, description, canonical, Open Graph and Twitter tags per product. Share image only where an honest stock photo exists. `metadataBase` uses `NEXT_PUBLIC_SITE_URL` (set it on Vercel).
+- Every product card (front page and /products) links to its page through the Hindi name; the WhatsApp button sits above that link and still opens WhatsApp alone.
+- Tests: `tests/e2e/product-page.spec.ts` (one product, unknown product, card link). Two old tests updated, as cards now link. No screenshots, as asked.

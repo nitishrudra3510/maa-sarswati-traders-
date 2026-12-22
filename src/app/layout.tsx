@@ -20,6 +20,7 @@ const hind = Hind({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "Maa Sarswati Pvt. Ltd.", template: "%s | Maa Sarswati Pvt. Ltd." },
   description: "Grain, fertilizers and construction materials from Nawada, Bihar.",
 };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { company } from "@/config/company";
 import type { Product } from "@/features/products/queries";
 
@@ -19,7 +20,7 @@ const ask = (name: string) => `${company.whatsappHref}?text=${encodeURIComponent
 export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78vw" }: { product: Product; sizes?: string }) {
   const photo = PRODUCT_PHOTOS[p.slug];
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white">
       <div className="relative aspect-[4/3] overflow-hidden" style={{ background: p.tile_bg }}>
         {photo ? (
           <Image src={photo.src} alt={photo.alt} fill sizes={sizes} quality={70} className="object-cover" style={{ objectPosition: photo.focus }} />
@@ -36,7 +37,10 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78v
       </div>
       <div className="flex flex-1 flex-col p-[clamp(20px,2vw,28px)]">
         <h3 lang="hi" className="font-display text-[clamp(30px,2.6vw,40px)] leading-[1.3] font-bold">
-          {p.name_hi}
+          {/* The link covers the whole card (::after). The WhatsApp button sits above it. */}
+          <Link href={`/products/${p.slug}`} aria-label={`${p.name_en}: see details`} className="no-underline after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2">
+            {p.name_hi}
+          </Link>
         </h3>
         <p className="text-[18px] font-semibold">{p.name_en}</p>
         <p className="mt-1 text-[16px] text-[#4a5750]">{unitLabel(p.units)}</p>
@@ -45,7 +49,7 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78v
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Ask today’s rate for ${p.name_en} on WhatsApp`}
-          className="btn btn-marigold mt-6 w-full"
+          className="btn btn-marigold relative z-10 mt-6 w-full"
         >
           Ask today’s rate <span className="arr" aria-hidden="true">→</span>
         </a>

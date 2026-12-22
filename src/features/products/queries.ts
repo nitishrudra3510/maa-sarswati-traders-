@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
-import type { Database, DivisionRow, ProductRow } from "@/lib/supabase/database.types";
+import type { Database, DivisionRow, ProductImageRow, ProductRow, RateRow } from "@/lib/supabase/database.types";
 import { publicSupabaseEnv } from "@/lib/supabase/env";
 import { searchTokens, unitName, unitOrder, type FacetRow, type ProductFilters, type Universe } from "./filters";
 
@@ -128,4 +128,31 @@ export function searchProducts(f: ProductFilters): Promise<QueryResult<Product[]
 
 export function matchingIds(q: string): Promise<QueryResult<string[]>> {
   return safe("matchingIds", () => runMatchIds(q));
+}
+
+// ---------- /products/[slug] ----------
+async function cachedExtras(productId: string) {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheTag("products");
+  const db = publicClient();
+  const [images, rates] = await Promise.all([
+    db.from("product_images").select("*").eq("product_id", productId).order("sort"),
+    db.from("rates").select("*").eq("product_id", productId).eq("is_published", true).order("unit"),
+  ]);
+  if (images.error) throw new Error(images.error.message);
+  if (rates.error) throw new Error(rates.error.message);
+  return { images: images.data as ProductImageRow[], rates: rates.data as RateRow[] };
+}
+
+/** Photos and published rates of one product. Empty lists when the database has none. */
+export function getProductExtras(productId: string): Promise<QueryResult<{ images: ProductImageRow[]; rates: RateRow[] }>> {
+  return safe("getProductExtras", () => cachedExtras(productId));
+}
+
+/** Up to `limit` other visible products from the same division, in shop order. */
+export async function listRelated(product: Product, limit = 4): Promise<QueryResult<Product[]>> {
+  const res = await listProducts(product.division_id);
+  if (!res.ok) return res;
+  return { ok: true, data: res.data.filter((p) => p.id !== product.id).slice(0, limit) };
 }

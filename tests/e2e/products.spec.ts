@@ -87,12 +87,12 @@ test.describe("/products", () => {
     await expect(cards(page).first()).toBeVisible();
   });
 
-  test("cards show Hindi name and a WhatsApp rate link, no product page link", async ({ page }) => {
+  test("cards show Hindi name and a WhatsApp rate link, and a link to the product page", async ({ page }) => {
     await page.goto("/products?q=wheat");
     const card = cards(page).first();
     await expect(card.locator("h3")).toHaveText("गेहूं");
     await expect(card.getByRole("link", { name: /Ask today’s rate/ })).toHaveAttribute("href", /text=/);
-    await expect(card.locator("a[href^='/products/']")).toHaveCount(0);
+    await expect(card.locator("a[href='/products/wheat']")).toHaveCount(1);
   });
 
   test("no sideways scroll", async ({ page }) => {
