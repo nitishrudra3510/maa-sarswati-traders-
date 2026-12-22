@@ -5,13 +5,15 @@ B2B and B2C website for a trading company in Nawada, Bihar: grain and pulses, fe
 ## Read before coding
 
 1. `handoff/docs/02-pages.md`: routes, phases and design files
-2. `handoff/docs/03-design-system.md`: colours, type, motion
+2. `handoff/docs/03-design-system.md`: colours, type, motion (our own design, not the demo)
 3. `handoff/docs/04-database.sql`: tables and security rules
 4. `handoff/docs/04b-backend.sql`: second migration, for limits, email queue, change log, assistant
 5. `handoff/docs/05-company-info.md`: confirmed and unconfirmed facts
 6. `handoff/docs/06-menu-and-filters.md`, `07-ai-assistant.md`, `08-backend.md`: read the one for the current step
 
-For the page you are building, open its screenshot in `handoff/design/screenshots/` when there is one, then its file in `handoff/design/source/`. Read only the files for the current page. The `<x-dc>` markup is a design format, not React: copy its text, layout and behaviour, and write clean components. `{{x}}` values come from `vals()` in the same file, `<sc-if>` is a condition, `<sc-for>` is a loop, and links like `Quote.dc.html` map to routes in `02-pages.md`.
+**The demo design is a reference for features and content only (owner decision, 2026-12-22).** Use `handoff/design/` to learn what a page must contain and do: its sections, text, fields, states and behaviour. **Do not copy its layout, colours, fonts or animation, and do not use its screenshots as a visual target.** The look comes from `handoff/docs/03-design-system.md`, which the owner chooses.
+
+For the page you are building, read its file in `handoff/design/source/` for content and behaviour. Read only the files for the current page. The `<x-dc>` markup is a design format, not React: take its text and behaviour, and write clean components in our own design. `{{x}}` values come from `vals()` in the same file, `<sc-if>` is a condition, `<sc-for>` is a loop, and links like `Quote.dc.html` map to routes in `02-pages.md`.
 
 ## Stack
 
@@ -62,4 +64,4 @@ legacy/                the old HTML site, for reference
 - One page or feature at a time. Say the plan in a few lines first.
 - Before saying it is done: run type check, lint and build, then look at the page on phone and desktop width.
 - Commit after each finished piece with a short message.
-- The owner writes in Hinglish. Reply in simple Hinglish. Code, comments and commits stay in English.
+- Always reply to the owner in simple English, never Hinglish. Code, comments and commits stay in English.

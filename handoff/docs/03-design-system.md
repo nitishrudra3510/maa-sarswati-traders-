@@ -1,6 +1,24 @@
 # Design system
 
-The look comes from painted Indian shop boards: flat strong colours, an inner border line, big Hindi names. No gradients, no glass effects, no 3D or AI pictures.
+## Rule: the demo design is not the visual target
+
+Owner decision, 2026-12-22. `handoff/design/` (source files and screenshots) is a reference for **features and content only**: which sections a page has, the words, the fields, states and behaviour. **Do not copy its layout, colours, fonts or animation, and do not use its screenshots as a target.**
+
+Goal: a polished, trustworthy site that looks like an established trading company designed by a professional team, not a template or a demo.
+
+Status: the owner is choosing between two directions, built at `/dev/design-a` ("Harvest") and `/dev/design-b` ("Industrial"). When chosen, the sections below are replaced with that direction's tokens, type and motion. Until then, the values below are the **old demo-based system**: they are what the code uses today, and they will be replaced.
+
+Fixed for every direction:
+- No AI-made or 3D pictures. Until real photos arrive: typography, patterns, icons and simple illustrations.
+- Never invent numbers, certificates, reviews, clients, prices or brands. Hide missing information.
+- Text contrast 4.5:1, touch targets 44px, visible keyboard focus.
+- Animate only `transform` and `opacity`; respect `prefers-reduced-motion`; content visible without JavaScript. Smooth on a mid-range Android phone.
+- No sideways scroll at 360, 390, 768, 1024 and 1440 px.
+- Hindi text must render in a font with proper Devanagari support.
+
+---
+
+# Old demo-based system (being replaced)
 
 ## Colours
 
@@ -59,7 +77,6 @@ All motion is off under `prefers-reduced-motion: reduce`. Content must be visibl
 | Division panels | Open panel takes more width at once (no `flex` animation); its content rises in with transform and opacity. |
 | Cards and tiles | Lift 4px on hover. Buttons shrink to 97% on press. |
 
-Exact CSS is in the `<style>` of `design/source/Welcome.dc.html`. The design uses `cqw` container units. In the real site `vw` with a maximum is fine; sign tiles use `cqi` of the tile itself so long Hindi names fit.
 
 ## Words
 
