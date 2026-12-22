@@ -24,3 +24,26 @@
 
 **Left**
 - Design tokens, fonts, components: task 2.
+
+## Part 1, task 2: colours, components, animation (done)
+
+**Built**
+- Colour tokens in `src/app/globals.css` (`@theme`), from the owner prompt: cream page `#fffaf0`, sand sections `#f7ecd0`, white cards, border `#e3d6b8`, navy `#16306b` / `#0f1f47`, green `#17693a`, red `#b92d1d`, gold `#f5b81c` for one main action only. Division colours: anaaj gold, khad green, nirmaan navy (`src/config/catalogue.ts`).
+- `handoff/docs/03-design-system.md` updated to match (colours, focus ring, motion rules).
+- `scripts/check-contrast.mjs` (`npm run check:contrast`): 55 pairs, including all 17 product tiles from the seed SQL. All pass 4.5:1 (borders and focus rings 3:1).
+- Fonts with `next/font/google`: Anek Latin (latin) and Baloo 2 (devanagari). Hindi uses line height 1.45.
+- `src/components/ui`: Button (+ ButtonLink; primary, gold cta, outline, outline-light, white, green; hover, focus, disabled, loading), Field (input/textarea), Select, Checkbox, Card (+ CardLink), Chip (removable), Table (scrolls in its own box, keyboard focusable).
+- `src/components/site`: SignTile, ShutterBoard, PhotoSlot (development only, renders nothing on a build), Unconfirmed (hides `[SQUARE BRACKETS]` text on a build), RevealObserver.
+- Motion, transform and opacity only: shutter rolls up (pure CSS), headline lines rise, sections appear once on scroll, tiles lift 4px, buttons press to 97%. All off under `prefers-reduced-motion`. Scroll reveal only hides content when JS is running.
+- `/dev/components` shows everything. It returns 404 on a production build.
+- `scripts/screenshots.mjs`: screenshots at 360, 390, 768, 1440 and a sideways-scroll check.
+
+**Tested**
+- typecheck, lint, build, contrast: pass
+- Screenshots of `/dev/components` at 360/390/768/1440: no sideways scroll. First run showed long Hindi names (मिक्सचर खाद, बिजली सामान) spilling out of small tiles; fixed by sizing the Hindi word to the tile width (`cqi`) and letting the tile grow instead of cutting.
+- Browser check: normal motion hides lower sections until scrolled; reduced motion has no animation and everything visible; JS off has everything visible.
+- Production build: `/dev/components` returns 404 (also a Playwright test).
+
+**Left**
+- Unconfirmed text is hidden on every build for now. Step 12 connects it to `settings.is_public`.
+- When a Content Security Policy is added (step 6), the small inline script that sets `html.js` needs a nonce or hash.

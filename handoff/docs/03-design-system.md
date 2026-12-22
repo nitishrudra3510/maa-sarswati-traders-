@@ -4,22 +4,29 @@ The look comes from painted Indian shop boards: flat strong colours, an inner bo
 
 ## Colours
 
+Updated in part 1 (owner prompt). The tokens live in `src/app/globals.css` (`@theme`), and `npm run check:contrast` checks every text pair, including all product tiles, for 4.5:1.
+
 | Token | Value | Use |
 |---|---|---|
-| navy | `#16306b` | Main colour, business side, buttons |
+| cream | `#fffaf0` | Page background |
+| sand | `#f7ecd0` | Alternate section background, farm to site story |
+| card | `#ffffff` | Cards and inputs |
+| line | `#e3d6b8` | Borders on cream and white |
+| field-line | `#7f8aa0` | Input borders |
+| navy | `#16306b` | Main colour, business side, buttons, construction division |
 | navy-deep | `#0f1f47` | Footer, admin menu |
-| green | `#17693a` | Home and farm side, farmer actions, success |
-| gold | `#f5b81c` | One main action on dark areas, call-to-action band |
+| green | `#17693a` | Home and farm side, fertilizer division, farmer actions, success |
 | red | `#b92d1d` | Tiles, active step in the story |
+| gold | `#f5b81c` | **Only** the single most important button in an area, and highlights. Agricultural division. |
 | sky | `#17699c` | Tiles |
-| slate | `#39445a` | Construction division |
-| cream | `#f3e4bd` | TMT tile |
-| sand | `#f7ecd0` | Farm to site story background |
+| slate | `#39445a` | Cement tile |
+| wheat | `#f3e4bd` | TMT tile |
 | ink | `#1a2233` | Text |
 | muted | `#4b566b` | Secondary text |
-| mist | `#f2f4f8` | Alternate section background |
-| line | `#cfd5e0` | Borders |
-| field-line | `#7f8aa0` | Input borders |
+
+Division colours: anaaj (agricultural) gold with ink text, khad (fertilizers) green with white text, nirmaan (construction) navy with white text.
+
+`mist #f2f4f8` is no longer used: alternate sections are sand. Focus ring is navy on light areas and gold on dark areas (`.on-dark`).
 
 Error `#a02313` on `#fde8e4`. Success `#17693a` on `#e1f3e6`. Notice ink on `#fff4d6`.
 Product tile colours are in the `products` table: `tile_bg` and `tile_ink`.
@@ -41,18 +48,18 @@ Product tile colours are in the `products` table: `tile_bg` and `tile_ink`.
 
 ## Motion
 
-All motion is off under `prefers-reduced-motion: reduce`. Content must be visible without animation.
+All motion is off under `prefers-reduced-motion: reduce`. Content must be visible without animation and without JavaScript. **Animate only `transform` and `opacity`.**
 
 | Motion | How |
 |---|---|
-| Shutter board | A slatted grey overlay with a gold bottom edge moves up from each tile. 1s, `cubic-bezier(.7,0,.2,1)`, delays .25s to 1.05s. Runs once. |
-| Headline | Rise 34px and fade in, .7s, `cubic-bezier(.2,.7,.2,1)`, delays 0, .15s, .3s |
-| Sections on scroll | CSS `animation-timeline: view()`, entry 0% to 45%, inside `@supports`. Without support, content is simply there. |
-| Truck story | 4 stops, truck moves with a 1.6s transform transition, wheels turn, next stop every 3.8s. Pause button. Choosing a stop pauses it. |
-| Division panels | `flex` grow transition .6s |
-| Cards and tiles | Lift 4 to 5px on hover. Buttons shrink to 97% on press. |
+| Shutter board | A slatted grey overlay with a gold bottom edge moves up from each tile. 1s, `cubic-bezier(.7,0,.2,1)`, delays .25s to 1.05s. Runs once. Pure CSS. |
+| Headline | Each line rises 34px and fades in, .7s, `cubic-bezier(.2,.7,.2,1)`, delays 0, .15s, .3s |
+| Sections on scroll | `[data-reveal]` rises and fades in **once**, the first time it enters the screen (IntersectionObserver). Hidden only when `html.js` is set, so with JS off everything shows. Replaces the `animation-timeline: view()` idea, which plays again on every scroll. |
+| Truck story | 4 stops, truck moves with a 1.6s transform transition, wheels turn, next stop every 3.8s. Pause button. Choosing a stop pauses it. Step bar fills with `scaleX`, not a colour change. |
+| Division panels | Open panel takes more width at once (no `flex` animation); its content rises in with transform and opacity. |
+| Cards and tiles | Lift 4px on hover. Buttons shrink to 97% on press. |
 
-Exact CSS is in the `<style>` of `design/source/Welcome.dc.html`. The design uses `cqw` container units. In the real site `vw` with a maximum is fine.
+Exact CSS is in the `<style>` of `design/source/Welcome.dc.html`. The design uses `cqw` container units. In the real site `vw` with a maximum is fine; sign tiles use `cqi` of the tile itself so long Hindi names fit.
 
 ## Words
 
