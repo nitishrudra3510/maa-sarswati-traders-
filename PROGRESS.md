@@ -186,3 +186,6 @@ Design A (Harvest) is the direction for the whole site. Design B (Industrial) is
 - The grain-sacks photo is a black and white stock picture, so the filter gives it a sepia look.
 
 Screenshots are in `review/` (ignored by git).
+
+## Sell your crop overlay (done)
+- Overlay lightened: flat 65% green on phone; left-to-right gradient (82% to 20%) from 768 px. The wheat field is now clearly visible. Measured white text contrast on the brightest 1% of background pixels: 6.7:1 at 390 px, 7.45:1 at 1440 px. Shots: `review/sell-390.png`, `review/sell-1440.png`.
