@@ -19,7 +19,7 @@ export function SellYourCrop() {
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-forest/85" />
         <div className="px-page flex min-h-[clamp(460px,60vw,640px)] flex-col items-start justify-center py-[clamp(64px,8vw,112px)]">
           <h2 id="sell-h" className="max-w-[14em] text-[clamp(38px,5.6vw,84px)] leading-[1.1] tracking-[-0.02em]">
-            <span lang="hi" className="block font-display leading-[1.3] font-bold">अपनी फसल बेचें</span>
+            <span lang="hi" className="block font-display leading-[1.3] font-bold">अपनी फसल हमें बेचें</span>
             <span className="block">Sell your crop</span>
           </h2>
           <p className="mt-5 max-w-[30em] text-[clamp(18px,1.6vw,22px)] leading-[1.6]">

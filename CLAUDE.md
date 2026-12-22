@@ -2,18 +2,12 @@
 
 B2B and B2C website for a trading company in Nawada, Bihar: grain and pulses, fertilizers, construction materials. It is a catalogue with enquiries. **It is not an online shop: no cart payment, no public checkout** unless the owner asks for it later.
 
-## Read before coding
+## Design and photo rules (owner decision, 2026-12-22)
 
-1. `handoff/docs/02-pages.md`: routes, phases and design files
-2. `handoff/docs/03-design-system.md`: colours, type, motion (our own design, not the demo)
-3. `handoff/docs/04-database.sql`: tables and security rules
-4. `handoff/docs/04b-backend.sql`: second migration, for limits, email queue, change log, assistant
-5. `handoff/docs/05-company-info.md`: confirmed and unconfirmed facts
-6. `handoff/docs/06-menu-and-filters.md`, `07-ai-assistant.md`, `08-backend.md`: read the one for the current step
-
-**The demo design is a reference for features and content only (owner decision, 2026-12-22).** Use `handoff/design/` to learn what a page must contain and do: its sections, text, fields, states and behaviour. **Do not copy its layout, colours, fonts or animation, and do not use its screenshots as a visual target.** The look comes from `handoff/docs/03-design-system.md`, which the owner chooses.
-
-For the page you are building, read its file in `handoff/design/source/` for content and behaviour. Read only the files for the current page. The `<x-dc>` markup is a design format, not React: take its text and behaviour, and write clean components in our own design. `{{x}}` values come from `vals()` in the same file, `<sc-if>` is a condition, `<sc-for>` is a loop, and links like `Quote.dc.html` map to routes in `02-pages.md`.
+- **Never open or copy `handoff/design`.** New pages must match the finished Harvest front page: reuse its colours, fonts, components (`src/features/front/`, `front.css`) and contact config (`src/config/company.ts`).
+- **Photos come only from `public/photos` or the owner's own photos.** No AI-generated images. Credits are in `docs/photo-credits.md`.
+- **Read `handoff/docs` only when a task names the file.** Do not read the whole list up front.
+- The look comes from the finished front page and `handoff/docs/03-design-system.md` (when a task names it), not from the demo.
 
 ## Stack
 
@@ -56,11 +50,11 @@ legacy/                the old HTML site, for reference
 - No AI-made or 3D pictures. Use Hindi sign tiles until real photos arrive.
 - Accessible: real buttons and links, labels on every field, visible focus, text contrast 4.5:1, touch targets 44px, `prefers-reduced-motion` respected.
 - Mobile first. Check 360, 390, 768 and 1440 px. No sideways page scroll.
-- Images through `next/image`. The original logo is 1.2 MB, so use `handoff/design/assets/logo.jpg`.
+- Images through `next/image`. The original logo is 1.2 MB, so use `public/logo.jpg`.
 
 ## How to work
 
-- Follow the steps in `handoff/docs/01-start-here.md`. Do one step, then stop and say what the owner should check.
+- Follow the step the owner names. Do one step, then stop and say what the owner should check.
 - One page or feature at a time. Say the plan in a few lines first.
 - Before saying it is done: run type check, lint and build, then look at the page on phone and desktop width.
 - Commit after each finished piece with a short message.

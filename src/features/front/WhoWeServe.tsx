@@ -7,9 +7,11 @@ type Tile = {
   line: string;
   action: string;
   message: string;
-  photo: string;
-  alt: string;
-  focus: string;
+  photo?: string;
+  alt?: string;
+  focus?: string;
+  /** Hindi word on a marigold colour block, used instead of a photo. */
+  word?: string;
   /** Grid placement on desktop (12 columns, 2 rows). */
   place: string;
 };
@@ -51,9 +53,7 @@ const TILES: Tile[] = [
     line: "Stock your shelves with grain, pulses and khad.",
     action: "Ask for a rate",
     message: "Hello, I own a shop. Please send me rates for stocking up.",
-    photo: "/photos/shop-front.jpg",
-    alt: "A shop front with goods on display",
-    focus: "50% 50%",
+    word: "दुकान",
     place: "lg:col-span-3",
   },
   {
@@ -95,28 +95,38 @@ export function WhoWeServe() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t.title}: ${t.action} on WhatsApp`}
-              className={`ws-tile group relative isolate flex w-full flex-col justify-end overflow-hidden rounded-[22px] text-white no-underline ${
+              className={`ws-tile group relative isolate flex w-full flex-col justify-end overflow-hidden rounded-[22px] no-underline ${t.photo ? "text-white" : "text-dark"} ${
                 i === 0 ? "min-h-[380px]" : "min-h-[270px]"
               } lg:min-h-0`}
             >
-              <Image
-                src={t.photo}
-                alt={t.alt}
-                fill
-                sizes={i === 0 ? "(min-width: 1024px) 42vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
-                quality={70}
-                className="ws-photo -z-10 object-cover"
-                style={{ objectPosition: t.focus }}
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 -z-10"
-                style={{ background: "linear-gradient(to top, rgb(18 55 42) 0%, rgb(18 55 42 / .94) 38%, rgb(18 55 42 / .55) 70%, rgb(18 55 42 / .3) 100%)" }}
-              />
+              {t.photo ? (
+                <>
+                  <Image
+                    src={t.photo}
+                    alt={t.alt ?? ""}
+                    fill
+                    sizes={i === 0 ? "(min-width: 1024px) 42vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
+                    quality={70}
+                    className="ws-photo -z-10 object-cover"
+                    style={{ objectPosition: t.focus }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10"
+                    style={{ background: "linear-gradient(to top, rgb(18 55 42) 0%, rgb(18 55 42 / .94) 38%, rgb(18 55 42 / .55) 70%, rgb(18 55 42 / .3) 100%)" }}
+                  />
+                </>
+              ) : (
+                <span aria-hidden="true" className="absolute inset-0 -z-10 bg-marigold">
+                  <span lang="hi" className="absolute top-[8%] right-[8%] font-display text-[clamp(64px,9vw,120px)] leading-[1.3] font-bold text-dark/25">
+                    {t.word}
+                  </span>
+                </span>
+              )}
               <span className="block p-[clamp(16px,2vw,28px)]">
                 <span className="block font-display text-[clamp(24px,2.4vw,36px)] leading-[1.15] font-bold">{t.title}</span>
                 <span className="mt-1.5 block max-w-[26em] text-[16px] leading-[1.5]">{t.line}</span>
-                <span className="mt-3 inline-flex min-h-11 items-center gap-2 border-b-2 border-marigold text-[16px] font-semibold text-marigold">
+                <span className={`mt-3 inline-flex min-h-11 items-center gap-2 border-b-2 text-[16px] font-semibold ${t.photo ? "border-marigold text-marigold" : "border-dark text-dark"}`}>
                   {t.action} <span aria-hidden="true">→</span>
                 </span>
               </span>

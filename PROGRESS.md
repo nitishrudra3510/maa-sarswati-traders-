@@ -137,3 +137,19 @@ Design A (Harvest) is the direction for the whole site. Design B (Industrial) is
 - `shop-front.jpg` and `pulses-closeup.jpg` are assumed to match "Shops" and "Families". Please look at them.
 - Tile lines and the Hindi headline "अपनी फसल बेचें" are my wording; please confirm.
 - Not tested yet: screenshots and Playwright (skipped on request).
+
+## Front page, sections 7 to 9 and fixes (done)
+
+**Fixed**
+- Who we serve, Shops tile: marigold colour block with the Hindi word दुकान (no photo). Dark text on it.
+- Sell your crop headline: "अपनी फसल हमें बेचें".
+
+**Built** (`WhyUs.tsx`, `VisitShop.tsx`, `FinalAction.tsx`)
+- Why us: clay background, four big statements with thin dividers (Trading since 2012; 3 divisions; 17 product lines; Based in Nawada, Bihar).
+- Visit our shop: sand background, real shop photo (`shop-front.jpg`, same size and picture as `legacy/sarswati.jpeg`). Phone crops to the right side with our Hindi name. Caption "Our shop in Taropur, Nawada". Address, Call, and Get directions (Google Maps address search, not a pin).
+- Final action: marigold band, dark text, "Tell us what you need", WhatsApp and Call.
+- `CLAUDE.md` updated with the three new rules (no handoff/design, photos only from public/photos, handoff/docs only when named).
+
+**Owner to check**
+- The "17 product lines" and "3 divisions" match the catalogue list. The photo shows other brand names; we do not name them in text.
+- Not tested: screenshots and Playwright (skipped on request).
