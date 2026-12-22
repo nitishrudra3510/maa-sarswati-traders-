@@ -65,7 +65,7 @@ test.describe("phone menu", () => {
     const hrefs = await page.locator("a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
     for (const h of hrefs) {
       const path = h.split("#")[0] || "/";
-      expect(path, `link to ${h}`).toBe("/");
+      expect(["/", "/products"], `link to ${h}`).toContain(path);
     }
   });
 });

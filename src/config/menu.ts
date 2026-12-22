@@ -10,7 +10,7 @@ import { company } from "./company";
 import { divisions } from "./catalogue";
 import { isDev } from "@/lib/env";
 
-export const builtRoutes = new Set<string>(["/"]);
+export const builtRoutes = new Set<string>(["/", "/products"]);
 
 export type MenuLink = {
   label: string;
@@ -37,7 +37,7 @@ export function visibleLinks(links: MenuLink[]) {
 
 /** Sections of the front page. Header, phone menu and footer all use this list. */
 export const frontPageLinks: MenuLink[] = [
-  { label: "Products", hi: "उत्पाद", href: "/#products" },
+  { label: "Products", hi: "उत्पाद", href: "/products" },
   { label: "How it works", hi: "हमारा तरीका", href: "/#farm-to-site" },
   { label: "Sell your crop", hi: "अपनी फसल बेचें", href: "/#sell-your-crop" },
   { label: "Visit us", hi: "दुकान पर आइए", href: "/#visit-shop" },

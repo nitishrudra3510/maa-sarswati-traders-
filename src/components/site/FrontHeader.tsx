@@ -13,9 +13,9 @@ const linkClass = "py-3 font-medium whitespace-nowrap no-underline hover:underli
  * (HeroMotion sets data-top). Fixed height, so nothing jumps. From 1024px everything is on one
  * line; below that only the logo and a Menu button show. Without JS it is simply solid.
  */
-export function FrontHeader() {
+export function FrontHeader({ solid = false }: { solid?: boolean }) {
   return (
-    <header id={FRONT_HEADER_ID} data-top="" className="front-header on-dark fixed inset-x-0 top-0 z-40 isolate text-white">
+    <header id={FRONT_HEADER_ID} data-top={solid ? undefined : ""} className="front-header on-dark fixed inset-x-0 top-0 z-40 isolate text-white">
       <div className="px-page flex h-[72px] items-center gap-5 lg:h-[84px] xl:gap-8">
         <Link href="/" className="flex min-w-0 flex-1 items-center gap-3 no-underline lg:flex-none">
           <Image src="/logo.jpg" alt="" width={48} height={48} priority className="size-11 flex-none rounded-full object-cover lg:size-12" />

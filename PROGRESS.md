@@ -199,3 +199,11 @@ Screenshots are in `review/` (ignored by git).
 - `/api/health` returns only `ok` or `not ok`.
 - Test `tests/e2e/supabase-access.spec.ts`: a visitor reads products, gets nothing from enquiries, profiles and change_log, and cannot change a product.
 - Not done yet: other front sections still use `src/config/catalogue.ts`. Hindi names on cards come from the database now.
+
+## /products page (done)
+- `/products` in the Harvest design, data from Supabase. Search (English, Hindi, Hinglish) on `name_en`, `name_hi`, `search_words`; every typed word must match. Filters: Division, Type, Sold in (OR inside a group, AND between groups). Sort: popular first (featured, then shop order) or name A to Z.
+- Everything is in the URL (`?q=&division=&type=&unit=&sort=`, repeated keys). Unknown values are dropped. Rules are in `src/features/products/filters.ts`; the database queries (`searchProducts`, `matchingIds`, `listFacets`) are in `queries.ts`. Searches with typed words are not cached.
+- Desktop: filters on the left, applied at once. Phone: "Filters" button opens a bottom sheet; "Show X products" applies. Counts beside each option follow the other groups' choices. Chips remove one filter; "Clear all" resets filters and search.
+- States: loading (`loading.tsx`), error (page and `error.tsx`), "No product found". Cards are shared with the front page (`components/site/ProductCard.tsx`); no product page links yet.
+- Menu: "Products" now goes to `/products`; front page has "See all products". `FrontHeader` takes `solid` for pages without a hero.
+- Tests: `tests/e2e/products.spec.ts` (gehu, गेहूं, khad, two filters, Clear all, phone sheet, direct filtered link, no product found). All 70 tests pass; type check, lint and build pass. No screenshots taken, as asked.
