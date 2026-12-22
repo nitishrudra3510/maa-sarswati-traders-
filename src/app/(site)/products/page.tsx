@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/site/ProductCard";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 import {
   GROUPS,
   hasActiveFilters,
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   description: "Grain and pulses, fertilizers and construction materials from Maa Sarswati, Nawada. Ask for today’s rate on WhatsApp.",
 };
 
-const whatsapp = (text: string) => `${company.whatsappHref}?text=${encodeURIComponent(text)}`;
 
 export default async function ProductsPage({ searchParams }: PageProps<"/products">) {
   const raw = await searchParams;
@@ -95,9 +94,9 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                     Clear all
                   </Link>
                 )}
-                <a href={whatsapp(filters.q ? `Hello, do you have ${filters.q}?` : "Hello, please send me today's rates.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+                <WaLink text={filters.q ? `Hello, do you have ${filters.q}?` : "Hello, please send me today's rates."} className="btn btn-ghost-dark">
                   Ask on WhatsApp
-                </a>
+                </WaLink>
               </div>
             </div>
           ) : (
@@ -165,9 +164,9 @@ function ErrorState() {
           <Link href="/products" className="btn btn-marigold">
             Try again
           </Link>
-          <a href={whatsapp("Hello, please send me today's rates.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+          <WaLink text="Hello, please send me today's rates." className="btn btn-ghost-dark">
             Ask on WhatsApp
-          </a>
+          </WaLink>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 import { listProducts } from "@/features/products/queries";
 import { ProductCard } from "@/components/site/ProductCard";
 import { ProductCarousel } from "./ProductCarousel";
@@ -29,9 +29,9 @@ export async function Products() {
           <p className="max-w-[34em] text-[18px] leading-[1.65] text-[#3d4a42]">
             Our product list is not loading right now. Message us on WhatsApp and we will send you what you need.
           </p>
-          <a href={`${company.whatsappHref}?text=${encodeURIComponent("Hello, please send me today's rates.")}`} target="_blank" rel="noopener noreferrer" className="btn btn-marigold mt-6">
+          <WaLink text="Hello, please send me today's rates." className="btn btn-marigold mt-6">
             Ask on WhatsApp <span className="arr" aria-hidden="true">→</span>
-          </a>
+          </WaLink>
         </div>
       ) : (
       <div className="mt-[clamp(28px,3.5vw,48px)]">

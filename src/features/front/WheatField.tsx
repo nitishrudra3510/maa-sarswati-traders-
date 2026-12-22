@@ -16,12 +16,12 @@ const STALKS = [
 
 const GROUND = 500;
 
-/** A long, curved leaf blade starting at the stem and bending up and out. */
+/** A thin grass-like blade: leaves the stem low, arcs out and tapers to a fine point. */
 function leaf(x: number, y: number, side: 1 | -1, len: number) {
-  // a long blade that rises up and out from the stem, then tapers back
-  const tipX = x + side * len * 0.62;
-  const tipY = y - len * 1.5;
-  return `M${x} ${y} C${x + side * len * 0.5} ${y - len * 0.35} ${x + side * len * 0.7} ${y - len * 0.9} ${tipX} ${tipY} C${x + side * len * 0.3} ${y - len * 1.0} ${x + side * len * 0.12} ${y - len * 0.5} ${x} ${y - 14} Z`;
+  const tipX = x + side * len * 0.95;
+  const tipY = y - len * 1.05;
+  // Outer edge arcs out, inner edge comes back close to it, so the blade is only a few px wide.
+  return `M${x} ${y} C${x + side * len * 0.55} ${y - len * 0.2} ${x + side * len * 0.95} ${y - len * 0.55} ${tipX} ${tipY} C${x + side * len * 0.78} ${y - len * 0.52} ${x + side * len * 0.38} ${y - len * 0.3} ${x + side * 1.5} ${y - 5} Z`;
 }
 
 function Stalk({ x, top, gd, sd, i }: (typeof STALKS)[number] & { i: number }) {
@@ -32,7 +32,7 @@ function Stalk({ x, top, gd, sd, i }: (typeof STALKS)[number] & { i: number }) {
     <g className="wf-stalk" style={style}>
       <g className="wf-sway" style={style}>
         <path d={`M${x} ${GROUND} C${x + side * 5} ${(GROUND + top) / 2} ${x - side * 3} ${top + 90} ${x} ${top + 62}`} stroke="#f2a900" strokeWidth="3.2" fill="none" strokeLinecap="round" />
-        <path className="wf-leaf" style={{ "--lo": side > 0 ? "0% 100%" : "100% 100%" } as CSSProperties} d={leaf(x, leafY1, side, 44)} fill="#c48a00" />
+        <path className="wf-leaf" style={{ "--lo": side > 0 ? "0% 100%" : "100% 100%" } as CSSProperties} d={leaf(x, leafY1, side, 56)} fill="#c48a00" />
         {[0, 1, 2, 3, 4, 5].map((k) => {
           const y = top + 16 + k * 8.6;
           const r = 4.3 - k * 0.12;

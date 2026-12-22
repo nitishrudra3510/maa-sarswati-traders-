@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { divisions, productsIn, type DivisionId } from "@/config/catalogue";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 
 type Panel = {
   photo: string;
@@ -40,7 +40,7 @@ const PANELS: Record<DivisionId, Panel> = {
 };
 
 const ask = (name: string) =>
-  `${company.whatsappHref}?text=${encodeURIComponent(`Hello, please send me today's rates for ${name.toLowerCase()}.`)}`;
+  `Hello, please send me today's rates for ${name.toLowerCase()}.`;
 
 export function Divisions() {
   return (
@@ -70,10 +70,9 @@ export function Divisions() {
           return (
             <li key={div.id} data-mask className="dv-panel flex min-w-0" style={{ "--md": `${i * 0.12}s` } as CSSProperties}>
               <div className="flex w-full">
-                <a
-                  href={ask(div.nameEn)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <WaLink
+                  plain
+                  text={ask(div.nameEn)}
                   aria-label={`${div.nameEn}: ${names.join(", ")}. Ask for today’s rates on WhatsApp`}
                   className="dv-panel-link group relative isolate flex min-h-[440px] w-full flex-col justify-end overflow-hidden rounded-[22px] text-white no-underline sm:min-h-[420px] lg:min-h-0"
                 >
@@ -111,7 +110,7 @@ export function Divisions() {
                       {names.join(" · ")}
                     </span>
                   </span>
-                </a>
+                </WaLink>
               </div>
             </li>
           );

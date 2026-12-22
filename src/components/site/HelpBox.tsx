@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { company } from "@/config/company";
+import { useContact } from "@/features/settings/ContactProvider";
 import { helpLinks, visibleLinks } from "@/config/menu";
-import { buttonClass } from "../ui/Button";
+import { Icon } from "./icons";
 import { NavLink } from "./NavLink";
 
 /** Floating help button, 700px and up (the bottom bar does this job on phones). */
@@ -13,6 +13,7 @@ export function HelpBox() {
   const btn = useRef<HTMLButtonElement>(null);
   const id = useId();
   const links = visibleLinks(helpLinks);
+  const contact = useContact();
 
   useEffect(() => {
     if (!open) return;
@@ -44,12 +45,16 @@ export function HelpBox() {
                 {l.label}
               </NavLink>
             ))}
-            <a href={company.phoneHref} className="border-t border-line py-2.5 font-semibold no-underline">
-              Call {company.phoneDisplay}
-            </a>
-            <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer" className="border-t border-line py-2.5 font-semibold no-underline">
-              WhatsApp {company.phoneDisplay}
-            </a>
+            {contact.phoneHref && (
+              <a href={contact.phoneHref} className="border-t border-line py-2.5 font-semibold no-underline">
+                Call {contact.phoneDisplay}
+              </a>
+            )}
+            {contact.whatsappHref && (
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="border-t border-line py-2.5 font-semibold no-underline">
+                WhatsApp {contact.phoneDisplay}
+              </a>
+            )}
           </div>
         </div>
       )}
@@ -60,9 +65,17 @@ export function HelpBox() {
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className={`${buttonClass("green")} shadow-[0_4px_14px_rgba(15,31,71,0.3)]`}
+          aria-label={open ? "Close help" : "Help and WhatsApp"}
+          className="inline-flex size-[68px] flex-col items-center justify-center rounded-full border-2 border-white/80 bg-forest text-[14px] leading-none font-semibold text-white shadow-[0_4px_14px_rgba(15,31,71,0.3)] hover:bg-forest-2"
         >
-          {open ? "Close help" : "Help and WhatsApp"}
+          {open ? (
+            <span aria-hidden="true" className="text-[26px] leading-none">✕</span>
+          ) : (
+            <>
+              <Icon name="chat" className="mb-1 size-6" />
+              <span aria-hidden="true">Help</span>
+            </>
+          )}
         </button>
       </div>
     </div>

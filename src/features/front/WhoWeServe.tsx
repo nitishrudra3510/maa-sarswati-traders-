@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 
 type Tile = {
   title: string;
@@ -68,7 +68,6 @@ const TILES: Tile[] = [
   },
 ];
 
-const link = (message: string) => `${company.whatsappHref}?text=${encodeURIComponent(message)}`;
 
 export function WhoWeServe() {
   return (
@@ -90,10 +89,9 @@ export function WhoWeServe() {
             style={{ "--md": `${i * 0.1}s` } as CSSProperties}
             className={`flex min-w-0 ${i === 0 ? "col-span-2" : ""} ${t.place}`}
           >
-            <a
-              href={link(t.message)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WaLink
+              plain
+              text={t.message}
               aria-label={`${t.title}: ${t.action} on WhatsApp`}
               className={`ws-tile group relative isolate flex w-full flex-col justify-end overflow-hidden rounded-[22px] no-underline ${t.photo ? "text-white" : "text-dark"} ${
                 i === 0 ? "min-h-[380px]" : "min-h-[270px]"
@@ -130,7 +128,7 @@ export function WhoWeServe() {
                   {t.action} <span aria-hidden="true">→</span>
                 </span>
               </span>
-            </a>
+            </WaLink>
           </li>
         ))}
       </ul>

@@ -1,6 +1,6 @@
-import { company } from "@/config/company";
+import { CallLink, WaLink } from "@/features/settings/ContactLinks";
 
-const whatsapp = `${company.whatsappHref}?text=${encodeURIComponent("Hello, I would like to know about your products and rates.")}`;
+const message = "Hello, I would like to know about your products and rates.";
 
 export function FinalAction() {
   return (
@@ -10,12 +10,10 @@ export function FinalAction() {
           Tell us what you need
         </h2>
         <div className="flex flex-wrap gap-3">
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn bg-dark text-white hover:bg-forest">
+          <WaLink text={message} className="btn bg-dark text-white hover:bg-forest">
             WhatsApp<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a href={company.phoneHref} className="btn border-dark text-dark hover:bg-dark/10">
-            Call {company.phoneDisplay}
-          </a>
+          </WaLink>
+          <CallLink prefix="Call " className="btn border-dark text-dark hover:bg-dark/10" />
         </div>
       </div>
     </section>

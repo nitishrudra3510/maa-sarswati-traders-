@@ -15,6 +15,8 @@ export function AdminShell({ staff, children }: { staff: Staff; children: ReactN
             <span className="mr-2 font-display font-bold text-white">MS Admin</span>
             <Link href="/admin" className={link}>Dashboard</Link>
             <Link href="/admin/enquiries" className={link}>Enquiries</Link>
+            <Link href="/admin/products" className={link}>Products</Link>
+            {staff.role === "owner" && <Link href="/admin/settings" className={link}>Settings</Link>}
           </nav>
           <div className="flex items-center gap-2">
             <span className="hidden text-[15px] sm:inline">{staff.name}</span>

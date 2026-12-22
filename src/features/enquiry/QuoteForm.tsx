@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { unitName } from "@/features/products/filters";
@@ -11,7 +11,6 @@ import { draftActions, useDraft, useHydrated } from "./draft";
 import { listActions, useList } from "./list";
 import { fieldErrors, STEPS, todayIndia, type EnquiryInput, type FieldErrors } from "./schema";
 
-const wa = (text: string) => `${company.whatsappHref}?text=${encodeURIComponent(text)}`;
 const err = "mt-1.5 flex gap-1.5 text-[15px] font-semibold text-error";
 
 type Outcome = { kind: "done"; ref: string | null } | { kind: "failed" } | { kind: "limit" } | null;
@@ -242,7 +241,7 @@ export function QuoteForm() {
               {outcome.kind === "limit" ? "Too many requests from this phone or network in the last hour." : "We could not save your request."}
             </p>
             <p className="mt-1 text-[17px]">Your list and answers are kept. {outcome.kind === "limit" ? "Please try again later, or" : "Please try again, or"} send the list on WhatsApp.</p>
-            <a href={wa(listText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark mt-3">Send on WhatsApp</a>
+            <WaLink text={listText} className="btn btn-ghost-dark mt-3">Send on WhatsApp</WaLink>
           </div>
         )}
 

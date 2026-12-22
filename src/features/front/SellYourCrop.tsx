@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 
-const href = `${company.whatsappHref}?text=${encodeURIComponent("Hello, I would like to sell my crop. Please tell me how to start.")}`;
+const message = "Hello, I would like to sell my crop. Please tell me how to start.";
 
 export function SellYourCrop() {
   return (
@@ -31,9 +31,9 @@ export function SellYourCrop() {
           <p className="mt-5 max-w-[30em] text-[clamp(18px,1.6vw,22px)] leading-[1.6]">
             Message us on WhatsApp and tell us what you grow. We will reply and guide you.
           </p>
-          <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-marigold mt-8">
+          <WaLink text={message} className="btn btn-marigold mt-8">
             Sell your crop on WhatsApp
-          </a>
+          </WaLink>
         </div>
       </div>
     </section>

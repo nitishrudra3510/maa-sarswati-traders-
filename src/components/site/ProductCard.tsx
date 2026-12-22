@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 import { AddToList } from "@/features/enquiry/AddToList";
 import type { Product } from "@/features/products/queries";
 
@@ -15,7 +15,7 @@ export const PRODUCT_PHOTOS: Record<string, { src: string; alt: string; focus: s
 const UNIT_LABEL: Record<string, string> = { quintal: "Per quintal", kg: "Per kg", tonne: "Per tonne", bags: "Per bag", litre: "Per litre", pcs: "Per piece" };
 const unitLabel = (units: string[]) => (units[0] ? (UNIT_LABEL[units[0]] ?? `Per ${units[0]}`) : "");
 
-const ask = (name: string) => `${company.whatsappHref}?text=${encodeURIComponent(`Hello, please send me today's rate for ${name}.`)}`;
+const ask = (name: string) => `Hello, please send me today's rate for ${name}.`;
 
 /** Product card of the front page. No price is shown: the button asks for today's rate on WhatsApp. */
 export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78vw" }: { product: Product; sizes?: string }) {
@@ -46,15 +46,13 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78v
         <p className="text-[18px] font-semibold">{p.name_en}</p>
         <p className="mt-1 text-[16px] text-[#4a5750]">{unitLabel(p.units)}</p>
         <AddToList product={p} className="relative z-10 mt-6 w-full" />
-        <a
-          href={ask(p.name_en)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WaLink
+          text={ask(p.name_en)}
           aria-label={`Ask today’s rate for ${p.name_en} on WhatsApp`}
           className="btn btn-marigold relative z-10 mt-3 w-full"
         >
           Ask today’s rate <span className="arr" aria-hidden="true">→</span>
-        </a>
+        </WaLink>
       </div>
     </article>
   );

@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { company } from "@/config/company";
+import { getContact } from "@/features/settings/queries";
 import { divisionNames, frontPageLinks, visibleLinks } from "@/config/menu";
 
 const link = "inline-block py-2 no-underline hover:underline hover:underline-offset-4";
 
 /**
- * Footer on deep green. Only confirmed facts: no PIN code, GSTIN, licences or timings.
+ * Footer on deep green. Contact details come from settings: a hidden or empty value is not drawn.
  * Lists only pages that exist (front page sections today).
  */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const c = await getContact();
   const links = visibleLinks(frontPageLinks);
   return (
     <footer className="on-dark bg-forest text-white">
@@ -21,13 +23,20 @@ export function SiteFooter() {
             </p>
             <p className="mt-4 max-w-[28em] text-cream-text">Grain, fertilizers and construction materials, from Nawada since {company.since}.</p>
             <address className="mt-5 flex flex-col text-[17px] not-italic">
-              <span>{company.place}</span>
-              <a href={company.phoneHref} className={link}>
-                {company.phoneDisplay}
-              </a>
-              <a href={`mailto:${company.email}`} className={`${link} [overflow-wrap:anywhere]`}>
-                {company.email}
-              </a>
+              {c.place && <span>{c.place}{c.pin ? ` ${c.pin}` : ""}</span>}
+              {c.timings && <span>{c.timings}</span>}
+              {c.phoneHref && (
+                <a href={c.phoneHref} className={link}>
+                  {c.phoneDisplay}
+                </a>
+              )}
+              {c.email && (
+                <a href={`mailto:${c.email}`} className={`${link} [overflow-wrap:anywhere]`}>
+                  {c.email}
+                </a>
+              )}
+              {c.gstin && <span>GSTIN {c.gstin}</span>}
+              {c.fssai && <span>FSSAI {c.fssai}</span>}
             </address>
           </div>
 

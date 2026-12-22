@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { company } from "@/config/company";
+import { useContact } from "@/features/settings/ContactProvider";
 import { accountLink, callLink, frontPageLinks, loginLink, quoteLink, signupLink, visibleLinks, whatsappLink } from "@/config/menu";
 import { useSignedIn } from "@/features/auth/AuthLinks";
 import { Icon } from "./icons";
@@ -22,6 +22,7 @@ export function MobileMenu() {
   const pathname = usePathname();
   const links = visibleLinks([...frontPageLinks, quoteLink]);
   const signedIn = useSignedIn();
+  const contact = useContact();
 
   // open / close the native dialog and lock page scroll
   useEffect(() => {
@@ -155,14 +156,18 @@ export function MobileMenu() {
                 </a>
               </>
             )}
-            <a href={callLink.href} className="btn btn-ghost">
-              <Icon name="phone" className="size-5" />
-              {callLink.label}
-              <span className="sr-only"> {company.phoneDisplay}</span>
-            </a>
-            <a href={whatsappLink.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              {whatsappLink.label}
-            </a>
+            {contact.phoneHref && (
+              <a href={contact.phoneHref} className="btn btn-ghost">
+                <Icon name="phone" className="size-5" />
+                {callLink.label}
+                <span className="sr-only"> {contact.phoneDisplay}</span>
+              </a>
+            )}
+            {contact.whatsappHref && (
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                {whatsappLink.label}
+              </a>
+            )}
           </div>
         </div>
       </dialog>

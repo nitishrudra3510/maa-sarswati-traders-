@@ -1,8 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { createClient } from "@supabase/supabase-js";
-import type { Database, DivisionRow, ProductImageRow, ProductRow, RateRow } from "@/lib/supabase/database.types";
-import { publicSupabaseEnv } from "@/lib/supabase/env";
+import type { DivisionRow, ProductImageRow, ProductRow, RateRow } from "@/lib/supabase/database.types";
+import { createPublicSupabase } from "@/lib/supabase/public";
 import { searchTokens, unitName, unitOrder, type FacetRow, type ProductFilters, type Universe } from "./filters";
 
 export type Product = ProductRow;
@@ -11,12 +10,7 @@ export type Division = DivisionRow;
 /** Every query returns this, so a page can show a fallback instead of crashing. */
 export type QueryResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
-/** Cookie-free client, so cached pages stay cacheable. Visitors only see what row level security allows. */
-function publicClient() {
-  const env = publicSupabaseEnv();
-  if (!env) throw new Error("Supabase public settings are missing.");
-  return createClient<Database>(env.url, env.key, { auth: { persistSession: false, autoRefreshToken: false } });
-}
+const publicClient = createPublicSupabase;
 
 async function safe<T>(label: string, run: () => Promise<T>): Promise<QueryResult<T>> {
   try {

@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     qualities: [70, 75],
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }] : [],
   },
+  // Product photos are sent through server actions: up to 5 MB each, plus form overhead.
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
   partialPrefetching: true,
   turbopack: {
     rules: {

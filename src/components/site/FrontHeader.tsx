@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/config/company";
 import { callLink, frontPageLinks, quoteLink, visibleLinks } from "@/config/menu";
+import { getContact } from "@/features/settings/queries";
 import { ListLink } from "@/features/enquiry/ListLink";
 import { AuthLinks } from "@/features/auth/AuthLinks";
 import { MobileMenu } from "./MobileMenu";
@@ -17,7 +18,8 @@ const linkClass = "py-3 font-medium whitespace-nowrap no-underline hover:underli
  * account links stay; the page links join from 1280px, Get a quote from 1400px and Call from 1536px.
  * Below 1024px only the logo and the Menu button show. Without JS it is simply solid.
  */
-export function FrontHeader({ solid = false }: { solid?: boolean }) {
+export async function FrontHeader({ solid = false }: { solid?: boolean }) {
+  const c = await getContact();
   return (
     <header id={FRONT_HEADER_ID} data-top={solid ? undefined : ""} className="front-header on-dark fixed inset-x-0 top-0 z-40 isolate text-white">
       <div className="px-page flex h-[72px] items-center gap-4 lg:h-[84px] xl:gap-6">
@@ -34,9 +36,11 @@ export function FrontHeader({ solid = false }: { solid?: boolean }) {
               {l.label}
             </a>
           ))}
-          <a href={callLink.href} className={`${linkClass} hidden 2xl:inline`}>
-            {callLink.label}
-          </a>
+          {c.phoneHref && (
+            <a href={c.phoneHref} className={`${linkClass} hidden 2xl:inline`}>
+              {callLink.label}
+            </a>
+          )}
         </nav>
         <ListLink />
         <AuthLinks />

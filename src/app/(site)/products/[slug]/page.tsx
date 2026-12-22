@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { ProductCard, PRODUCT_PHOTOS } from "@/components/site/ProductCard";
 import { AddToList } from "@/features/enquiry/AddToList";
 import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 import { getProductBySlug, getProductExtras, listDivisions, listProducts, listRelated, type Product } from "@/features/products/queries";
 import { unitName } from "@/features/products/filters";
 import { publicSupabaseEnv } from "@/lib/supabase/env";
 
-const whatsapp = (text: string) => `${company.whatsappHref}?text=${encodeURIComponent(text)}`;
 
 /** Specs are stored as JSON. Keep only well-formed label/value pairs. */
 function readSpecs(json: Product["specs"]): { label: string; value: string }[] {
@@ -21,7 +21,7 @@ function readSpecs(json: Product["specs"]): { label: string; value: string }[] {
 
 const imageUrl = (path: string) => {
   const env = publicSupabaseEnv();
-  return env ? `${env.url}/storage/v1/object/public/product-images/${path.replace(/^\/+/, "")}` : null;
+  return env ? `${env.url}/storage/v1/object/public/products/${path.replace(/^\/+/, "")}` : null;
 };
 
 export async function generateStaticParams() {
@@ -137,15 +137,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
           <div className="mt-8 flex flex-wrap gap-3">
           <AddToList product={p} className="w-full sm:w-auto" />
-          <a
-            href={whatsapp(`Hello, please send me today's rate for ${p.name_en}.`)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WaLink
+            text={`Hello, please send me today's rate for ${p.name_en}.`}
             aria-label={`Ask today’s rate for ${p.name_en} on WhatsApp`}
             className="btn btn-marigold w-full sm:w-auto"
           >
             Ask today’s rate <span className="arr" aria-hidden="true">→</span>
-          </a>
+          </WaLink>
           </div>
 
           {description && (

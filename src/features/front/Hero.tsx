@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { FRONT_HEADER_ID } from "@/components/site/FrontHeader";
 import { company } from "@/config/company";
+import { getContact } from "@/features/settings/queries";
 import { HeroMotion } from "./HeroMotion";
 import { WheatField } from "./WheatField";
 
@@ -23,7 +24,8 @@ const GRAINS: Array<[string, string, number, number, number, number]> = [
   ["4%", "52%", 22, 28, -17, 0.3],
 ];
 
-export function Hero() {
+export async function Hero() {
+  const c = await getContact();
   return (
     <section id={HERO_ID} aria-labelledby="hero-h" className="on-dark relative isolate overflow-hidden bg-forest text-white">
       <HeroMotion heroId={HERO_ID} headerId={FRONT_HEADER_ID} />
@@ -39,8 +41,8 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="px-page grid min-h-[min(94svh,880px)] items-end gap-x-14 gap-y-10 pt-[calc(72px+clamp(32px,5vw,56px))] lg:grid-cols-12 lg:pt-[calc(84px+clamp(24px,3vw,48px))]">
-        <div className="pb-2 lg:col-span-7 lg:self-center lg:pb-[clamp(48px,6vw,96px)]">
+      <div className="px-page grid min-h-[min(94svh,880px)] items-end gap-x-14 gap-y-10 pt-[calc(72px+clamp(32px,5vw,56px))] lg:min-h-0 lg:grid-cols-12 lg:items-center lg:pt-[calc(84px+clamp(12px,1.5vw,24px))] lg:pb-[clamp(32px,4vw,64px)]">
+        <div className="pb-2 lg:col-span-7 lg:self-center lg:pb-0">
           <p className="hero-fade flex items-center gap-3 text-[15px] font-semibold tracking-[.16em] text-marigold uppercase" style={d("0s")}>
             <span aria-hidden="true" className="h-px w-10 bg-marigold" />
             Since {company.since} · Nawada, Bihar
@@ -72,12 +74,14 @@ export function Hero() {
               See products <span className="arr" aria-hidden="true">→</span>
             </a>
           </div>
-          <p className="hero-fade mt-6 text-[15px] text-cream-text" style={d(".65s")}>
-            Or call{" "}
-            <a href={company.phoneHref} className="font-semibold text-white">
-              {company.phoneDisplay}
-            </a>
-          </p>
+          {c.phoneHref && (
+            <p className="hero-fade mt-6 text-[15px] text-cream-text" style={d(".65s")}>
+              Or call{" "}
+              <a href={c.phoneHref} className="font-semibold text-white">
+                {c.phoneDisplay}
+              </a>
+            </p>
+          )}
         </div>
 
         <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[440px] lg:col-span-5 lg:max-w-none">

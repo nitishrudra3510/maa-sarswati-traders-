@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { company } from "@/config/company";
+import { getContact } from "@/features/settings/queries";
+import { CallLink } from "@/features/settings/ContactLinks";
 
 // Real photo of our shop, from legacy/sarswati.jpeg (docs/photo-credits.md).
-const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.place)}`;
-
-export function VisitShop() {
+export async function VisitShop() {
+  const c = await getContact();
+  const directionsHref = c.place ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place)}` : null;
   return (
     <section id="visit-shop" aria-labelledby="visit-h" className="scroll-mt-20 bg-sand-soft py-[clamp(64px,8vw,128px)] text-dark">
       <div className="px-page">
@@ -28,19 +29,18 @@ export function VisitShop() {
           <figcaption className="mt-3 text-[16px] text-muted">Our shop in Taropur, Nawada</figcaption>
         </figure>
 
-        <address className="mt-8 text-[clamp(20px,2vw,26px)] leading-[1.5] not-italic">{company.place}</address>
+        {c.place && <address className="mt-8 text-[clamp(20px,2vw,26px)] leading-[1.5] not-italic">{c.place}{c.pin ? ` ${c.pin}` : ""}</address>}
+        {c.timings && <p className="mt-2 text-[18px]">{c.timings}</p>}
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={company.phoneHref} className="btn btn-marigold">
-            Call {company.phoneDisplay}
-          </a>
-          <a
+          <CallLink prefix="Call " className="btn btn-marigold" />
+          {directionsHref && <a
             href={directionsHref}
             target="_blank"
             rel="noopener noreferrer"
             className="btn border-dark text-dark hover:bg-dark/5"
           >
             Get directions<span className="sr-only"> (opens Google Maps)</span>
-          </a>
+          </a>}
         </div>
       </div>
     </section>

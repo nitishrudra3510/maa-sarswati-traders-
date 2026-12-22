@@ -1,6 +1,6 @@
 "use client";
 
-import { company } from "@/config/company";
+import { WaLink } from "@/features/settings/ContactLinks";
 
 export default function ProductsError({ reset }: { error: Error; reset: () => void }) {
   return (
@@ -12,9 +12,9 @@ export default function ProductsError({ reset }: { error: Error; reset: () => vo
           <button type="button" onClick={reset} className="btn btn-marigold">
             Try again
           </button>
-          <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+          <WaLink className="btn btn-ghost-dark">
             Ask on WhatsApp
-          </a>
+          </WaLink>
         </div>
       </div>
     </main>

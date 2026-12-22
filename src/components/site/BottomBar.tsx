@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { bottomBar, canShow } from "@/config/menu";
+import { useContact } from "@/features/settings/ContactProvider";
 import { cn } from "@/lib/cn";
 import { Icon } from "./icons";
 import { NavLink } from "./NavLink";
@@ -12,7 +13,10 @@ import { NavLink } from "./NavLink";
  */
 export function BottomBar() {
   const pathname = usePathname();
-  const items = bottomBar.filter((i) => canShow(i.href));
+  const contact = useContact();
+  const items = bottomBar
+    .map((i) => (i.label === "Call" ? { ...i, href: contact.phoneHref ?? "" } : i))
+    .filter((i) => i.href !== "" && canShow(i.href));
   if (items.length === 0) return null;
   return (
     <>

@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const WRITES = /admin-products\.spec\.ts/;
 const PORT = Number(process.env.PORT ?? 3100);
 
 export default defineConfig({
@@ -13,8 +14,11 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "phone", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
+    { name: "desktop", testIgnore: WRITES, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "phone", testIgnore: WRITES, use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
+    // Changes products and company settings, which every public page reads (and caches).
+    // So it runs alone, after the other projects have finished.
+    { name: "admin-writes", testMatch: WRITES, dependencies: ["desktop", "phone"], use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: `npm run build && npx next start -p ${PORT}`,
