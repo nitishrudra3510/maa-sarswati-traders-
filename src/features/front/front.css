@@ -139,4 +139,15 @@
       transition-delay: 0.15s;
     }
   }
+
+  /* ---------- Product carousel ---------- */
+  .pc-track {
+    scroll-padding-inline: max(18px, 5vw);
+    scrollbar-width: none;
+  }
+  .pc-track::-webkit-scrollbar { display: none; }
+  .pc-card article { transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1); }
+  @media (hover: hover) {
+    .pc-card article:hover { transform: translateY(-4px); }
+  }
 }

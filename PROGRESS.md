@@ -95,3 +95,20 @@ Owner decision (2026-12-22): the demo design in `handoff/design` is a reference 
 - typecheck, lint, build, Playwright 30/30 pass.
 
 **Next**: owner chooses A or B, then step 2 rebuilds tokens, shared components, header, phone menu, footer and the front page in that direction.
+
+## Owner decision: design A (Harvest) chosen (2026-12-22)
+
+Design A (Harvest) is the direction for the whole site. Design B (Industrial) is dropped. Step 2 (tokens, shared components, header, footer) should now follow A.
+
+## Front page, section 3: Products (done)
+
+**Built** (`src/features/front/Products.tsx`, `ProductCarousel.tsx`, styles in `front.css`)
+- Sand section directly under the division panels. Six cards: wheat, rice, masoor, DAP, cement, TMT steel.
+- Photo only where it honestly matches (wheat, DAP/fertilizer field, cement, steel). Rice and masoor have no matching photo, so they use the product colour block with the big Hindi name.
+- Each card: Hindi name, English name, unit, "Ask today's rate" button that opens WhatsApp with a ready message (same `company.whatsappHref` code as the division panels). No prices shown.
+- Desktop (1024px+): 3 cards visible, previous and next buttons (disabled at the ends). Phone and tablet: swipe with scroll snap, next card peeks (78% width cards). No sideways page scroll: only the card row scrolls.
+- Cards appear with a 0.1s stagger (existing reveal). Reduced motion: no animation, buttons jump instead of glide.
+
+**Owner to check**
+- **Units are not confirmed**: "Per quintal" (wheat, rice, masoor), "Per bag" (DAP, cement), "Per tonne" (TMT). Please confirm or correct, or I hide the unit line.
+- Not tested yet: screenshots at 360/390/768/1440 and Playwright (skipped on request).
