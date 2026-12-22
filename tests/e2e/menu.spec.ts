@@ -65,7 +65,7 @@ test.describe("phone menu", () => {
     const hrefs = await page.locator("a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
     for (const h of hrefs) {
       const path = h.split("#")[0] || "/";
-      expect(path === "/" || path === "/products" || path === "/quote" || /^\/products\/[a-z0-9-]+$/.test(path), `link to ${h}`).toBe(true);
+      expect(path === "/" || path === "/products" || path === "/quote" || path === "/login" || path === "/signup" || path === "/account" || /^\/products\/[a-z0-9-]+$/.test(path), `link to ${h}`).toBe(true);
     }
   });
 });

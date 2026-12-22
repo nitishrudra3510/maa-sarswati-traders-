@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { publicSupabaseEnv } from "@/lib/supabase/env";
 
 /**
- * Runs for /admin only. It keeps the Supabase session fresh (pages cannot write cookies) and tells
+ * Runs for /admin, /account and /reset-password. It keeps the Supabase session fresh (pages cannot write cookies) and tells
  * search engines and caches to stay away. It does not decide who may enter: every page and action does that.
  */
 export async function proxy(request: NextRequest) {
@@ -30,4 +30,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/account/:path*", "/reset-password"] };

@@ -4,22 +4,24 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { company } from "@/config/company";
-import { callLink, frontPageLinks, visibleLinks, whatsappLink } from "@/config/menu";
+import { accountLink, callLink, frontPageLinks, loginLink, quoteLink, signupLink, visibleLinks, whatsappLink } from "@/config/menu";
+import { useSignedIn } from "@/features/auth/AuthLinks";
 import { Icon } from "./icons";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
- * Phone menu, under 1024px. A native modal <dialog> fills the screen: focus stays inside,
+ * Phone menu, under 1280px. A native modal <dialog> fills the screen: focus stays inside,
  * the page behind cannot be scrolled, Escape closes it and focus returns to the Menu button.
- * It also closes after a link is used, on a page change and when the screen grows past 1024px.
+ * It also closes after a link is used, on a page change and when the screen grows past 1280px.
  */
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const links = visibleLinks(frontPageLinks);
+  const links = visibleLinks([...frontPageLinks, quoteLink]);
+  const signedIn = useSignedIn();
 
   // open / close the native dialog and lock page scroll
   useEffect(() => {
@@ -44,7 +46,7 @@ export function MobileMenu() {
 
   // close if the screen becomes wide (the header row shows again)
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const onChange = () => mq.matches && setOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -72,7 +74,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="btn btn-ghost flex-none px-5 lg:hidden"
+        className="btn btn-ghost flex-none px-5 xl:hidden"
       >
         <Icon name="menu" className="size-5" />
         Menu
@@ -139,7 +141,21 @@ export function MobileMenu() {
           </nav>
 
           <div className="menu-item px-page grid flex-none grid-cols-2 gap-3 pt-3 pb-[max(20px,env(safe-area-inset-bottom))]" style={item(links.length)}>
-            <a href={callLink.href} className="btn btn-marigold">
+            {signedIn ? (
+              <a href={accountLink.href} className="btn btn-marigold col-span-2">
+                {accountLink.label}
+              </a>
+            ) : (
+              <>
+                <a href={loginLink.href} className="btn btn-ghost">
+                  {loginLink.label}
+                </a>
+                <a href={signupLink.href} className="btn btn-marigold">
+                  {signupLink.label}
+                </a>
+              </>
+            )}
+            <a href={callLink.href} className="btn btn-ghost">
               <Icon name="phone" className="size-5" />
               {callLink.label}
               <span className="sr-only"> {company.phoneDisplay}</span>
