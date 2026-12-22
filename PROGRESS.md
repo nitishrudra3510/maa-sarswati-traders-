@@ -189,3 +189,13 @@ Screenshots are in `review/` (ignored by git).
 
 ## Sell your crop overlay (done)
 - Overlay lightened: flat 65% green on phone; left-to-right gradient (82% to 20%) from 768 px. The wheat field is now clearly visible. Measured white text contrast on the brightest 1% of background pixels: 6.7:1 at 390 px, 7.45:1 at 1440 px. Shots: `review/sell-390.png`, `review/sell-1440.png`.
+
+## Supabase connected (done)
+- Migration moved to `supabase/migrations/20261222000000_initial_setup.sql` (content unchanged). Run by the owner on the TEST project; no SQL was run from code.
+- Clients in `src/lib/supabase/`: `browser.ts`, `server.ts`, `admin.ts` (admin imports `server-only`, uses `SUPABASE_SECRET_KEY`). Table types in `database.types.ts`, written by hand from the SQL.
+- Env names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (`.env.example` updated; `.env.local` is git-ignored).
+- `src/features/products/queries.ts`: `listProducts`, `getProductBySlug`, `listDivisions`. Visible products only, cached 5 minutes (`"use cache"`, tag `products`). Errors are logged and returned as `{ ok: false }`.
+- Front page "Popular products" reads names, colours and units from the database. If the read fails, the section shows a WhatsApp link and the page still loads (checked with a bad URL).
+- `/api/health` returns only `ok` or `not ok`.
+- Test `tests/e2e/supabase-access.spec.ts`: a visitor reads products, gets nothing from enquiries, profiles and change_log, and cannot change a product.
+- Not done yet: other front sections still use `src/config/catalogue.ts`. Hindi names on cards come from the database now.
