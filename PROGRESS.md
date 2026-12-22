@@ -112,3 +112,16 @@ Design A (Harvest) is the direction for the whole site. Design B (Industrial) is
 **Owner to check**
 - **Units are not confirmed**: "Per quintal" (wheat, rice, masoor), "Per bag" (DAP, cement), "Per tonne" (TMT). Please confirm or correct, or I hide the unit line.
 - Not tested yet: screenshots at 360/390/768/1440 and Playwright (skipped on request).
+
+## Front page, section 4: Farm to Site (done)
+
+**Built** (`src/features/front/FarmToSite.tsx`, styles in `front.css`)
+- Deep green section under Products, heading "From the farm to your site", four steps: Buy from farmers, Check and store, Load, Deliver. One plain sentence each, no numbers, times or quality claims.
+- Desktop (1024px+, JS on, motion allowed): steps scroll on the left, one large photo stays on the right and changes with the active step through a mask that opens from the bottom. Active step turns marigold.
+- Phone, no JS, or reduced motion: all four steps stacked, each with its own photo. No scroll trapping (the photo is sticky only; the page scrolls normally).
+- Photos: farmer-harvest, grain-sacks (green tint), truck-load. `cement-carry` does not exist (it was rejected, see `docs/photo-credits.md`: readable brand names), so step 3 "Load" uses a navy colour block with the Hindi word लोड.
+
+**Owner to check**
+- Step 2 says "checked and kept in our store". Please confirm it is true.
+- Hindi words on colour blocks (खरीद, भंडार, लोड, डिलीवरी) are mine; please check them.
+- Not tested yet: screenshots and Playwright (skipped on request).

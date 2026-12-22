@@ -150,4 +150,27 @@
   @media (hover: hover) {
     .pc-card article:hover { transform: translateY(-4px); }
   }
+
+  /* ---------- Farm to site ----------
+     Default (phone, no JS, reduced motion): every step shows its own photo.
+     Desktop with JS and motion: steps scroll, one sticky photo changes with the active step. */
+  .fs-sticky { display: none; }
+  .fs-photo {
+    z-index: 1;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.15, 1) 0.9s;
+  }
+  .fs-photo[data-on] {
+    z-index: 2;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    html.js .fs-sticky { display: block; }
+    html.js .fs-inline { display: none; }
+    html.js .fs-body { transition: opacity 0.4s ease, border-color 0.4s ease; opacity: 0.6; }
+    html.js .fs-step[data-active] .fs-body { opacity: 1; border-color: var(--color-marigold); }
+    html.js .fs-step[data-active] :is(.fs-num, .fs-title) { color: var(--color-marigold); }
+  }
+  .fs-num { color: var(--color-marigold); }
 }
