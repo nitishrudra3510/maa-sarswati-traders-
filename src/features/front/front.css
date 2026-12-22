@@ -1,0 +1,142 @@
+/* Front page motion. Transform, opacity and clip-path only (panel width is the one exception).
+   All of it stops under prefers-reduced-motion (global rule in globals.css). */
+@layer components {
+  /* ---------- Hero text: lines rise on load (CSS, so no wait for JS) ---------- */
+  .hero-line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.2em;
+  }
+  .hero-line > span {
+    display: inline-block;
+    animation: hero-rise 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    animation-delay: var(--d, 0s);
+  }
+  .hero-fade {
+    animation: hero-fade 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes hero-rise {
+    from { transform: translateY(105%); }
+  }
+  @keyframes hero-fade {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+
+  /* ---------- Wheat field ---------- */
+  .wf-stalk {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: wf-grow 1.7s cubic-bezier(0.22, 0.8, 0.25, 1) backwards;
+    animation-delay: var(--gd, 0.2s);
+  }
+  .wf-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: wf-sway var(--sd, 7s) ease-in-out infinite alternate;
+    animation-delay: calc(var(--gd, 0.2s) + 1.7s);
+  }
+  .wf-leaf {
+    transform-box: fill-box;
+    transform-origin: var(--lo, 0% 100%);
+    animation: wf-leaf 1.1s cubic-bezier(0.22, 0.8, 0.25, 1) backwards;
+    animation-delay: calc(var(--gd, 0.2s) + 0.7s);
+  }
+  .wf-sun { animation: wf-sun 2.2s cubic-bezier(0.2, 0.75, 0.2, 1) backwards 0.1s; }
+  .wf-hill { animation: wf-hill 1.4s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; animation-delay: var(--hd, 0s); }
+  @keyframes wf-grow { from { transform: scaleY(0); } }
+  @keyframes wf-sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+  @keyframes wf-leaf { from { transform: scale(0); opacity: 0; } }
+  @keyframes wf-sun { from { transform: translateY(80px); opacity: 0; } }
+  @keyframes wf-hill { from { transform: translateY(46px); } }
+
+  /* ---------- Floating grain particles ---------- */
+  .grain-dot {
+    position: absolute;
+    width: 6px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--color-marigold);
+    opacity: 0;
+    animation: grain-float var(--t, 20s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform, opacity;
+  }
+  @keyframes grain-float {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: var(--o, 0.45); }
+    80% { opacity: var(--o, 0.45); }
+    100% { transform: translate3d(var(--dx, 30px), -260px, 0) rotate(220deg); opacity: 0; }
+  }
+  @media (max-width: 699.98px) {
+    .grain-dot:nth-child(n + 8) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grain-dot { display: none; }
+  }
+
+  /* ---------- Header: transparent over the hero, solid after scrolling ---------- */
+  .front-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-forest);
+    box-shadow: 0 8px 24px rgb(8 24 18 / 0.28);
+    transition: opacity 0.35s ease;
+  }
+  html.js .front-header[data-top]::before { opacity: 0; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 52px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn .arr { display: inline-block; transition: transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1); }
+  .btn:hover .arr { transform: translateX(4px); }
+  .btn-marigold { background: var(--color-marigold); color: var(--color-dark); }
+  .btn-marigold:hover { background: #ffbb1f; }
+  .btn-ghost { border-color: rgb(239 230 207 / 0.7); color: #fff; }
+  .btn-ghost:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+
+  /* ---------- Division panels ---------- */
+  .dv-panel {
+    flex: 1 1 0;
+    transition: flex-grow 0.75s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .dv-photo {
+    transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .dv-arrow { transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1); }
+  @media (min-width: 1024px) {
+    .dv-panel:is(:hover, :has(:focus-visible)) { flex-grow: 1.9; }
+    .dv-panel:is(:hover, :has(:focus-visible)) .dv-photo { transform: scale(1.07); }
+    .dv-panel:is(:hover, :has(:focus-visible)) .dv-arrow { transform: translateX(6px); }
+  }
+  @media (min-width: 1024px) and (hover: hover) {
+    .dv-names {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+    .dv-panel:is(:hover, :has(:focus-visible)) .dv-names {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.15s;
+    }
+  }
+}

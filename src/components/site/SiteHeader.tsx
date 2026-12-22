@@ -1,6 +1,5 @@
 import { company } from "@/config/company";
 import { accountLinks, canShow, listLink, modeLinks, searchAction, utilityLinks, visibleLinks } from "@/config/menu";
-import { cn } from "@/lib/cn";
 import { buttonClass } from "../ui/Button";
 import { DesktopNav } from "./DesktopNav";
 import { HeaderShell } from "./HeaderShell";
@@ -72,44 +71,6 @@ export function SiteHeader() {
           )}
         </div>
         <MobileMenu />
-      </div>
-    </HeaderShell>
-  );
-}
-
-/** Compact navy header of the front page (design Welcome). */
-export function FrontHeader() {
-  const account = visibleLinks(accountLinks);
-  return (
-    <HeaderShell>
-      <div className="on-dark px-page flex items-center gap-x-6 gap-y-2 bg-navy py-3 text-white">
-        <Logo round className="flex-1" />
-        <nav aria-label="On this page" className="hidden gap-6 min-[900px]:flex">
-          {[
-            { label: "How we work", href: "#work" },
-            { label: "What we supply", href: "#what" },
-            { label: "Who it is for", href: "#who" },
-          ].map((l) => (
-            <a key={l.href} href={l.href} className="py-2.5 no-underline hover:underline">
-              {l.label}
-            </a>
-          ))}
-          {canShow("/rates") && (
-            <NavLink href="/rates" className="py-2.5 no-underline hover:underline">
-              Rates
-            </NavLink>
-          )}
-        </nav>
-        {account.map((l, i) => (
-          <NavLink
-            key={l.href}
-            href={l.href}
-            className={cn(i === 0 ? "py-3 font-semibold" : buttonClass("cta"), "hidden min-[900px]:inline-flex")}
-          >
-            {l.label}
-          </NavLink>
-        ))}
-        <MobileMenu dark />
       </div>
     </HeaderShell>
   );

@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Baloo_2 } from "next/font/google";
+import { Hind, Poppins } from "next/font/google";
 import { Suspense } from "react";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import "./globals.css";
 
-const anek = Anek_Latin({
-  subsets: ["latin", "latin-ext"],
-  weight: "variable",
-  variable: "--font-anek",
+// Poppins for headings, Hind for body. Both include Devanagari, so Hindi is as strong as English.
+const poppins = Poppins({
+  subsets: ["latin", "devanagari"],
+  weight: ["600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
-// Devanagari subset so Hindi names render in Baloo 2, not a fallback font.
-const baloo = Baloo_2({
-  subsets: ["devanagari", "latin"],
-  weight: "variable",
-  variable: "--font-baloo",
+const hind = Hind({
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "500", "600"],
+  variable: "--font-hind",
   display: "swap",
 });
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16306b",
+  themeColor: "#12372a",
   viewportFit: "cover",
 };
 
@@ -36,7 +36,7 @@ const jsFlag =
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anek.variable} ${baloo.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${hind.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>

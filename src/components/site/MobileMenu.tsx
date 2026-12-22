@@ -93,7 +93,7 @@ export function MobileMenu({ dark = false }: { dark?: boolean }) {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className={cn(buttonClass(dark ? "outline-light" : "outline"), "px-3.5 min-[900px]:hidden")}
+        className={cn(dark ? "btn btn-ghost px-5" : buttonClass("outline"), dark ? "" : "px-3.5", "min-[900px]:hidden")}
       >
         <Icon name="menu" className="size-5" />
         Menu

@@ -50,3 +50,6 @@ next-env.d.ts
 
 # editor
 .vscode/
+
+# full-size stock photo originals (large; sources in docs/photo-credits.md)
+assets/photo-originals/

@@ -254,11 +254,8 @@ export const topLinks: MenuLink[] = [
 ];
 
 /** Sections of the front page (Welcome design header). */
-export const frontPageLinks: MenuLink[] = [
-  { label: "How we work", href: "/#work" },
-  { label: "What we supply", href: "/#what" },
-  { label: "Who it is for", href: "/#who" },
-];
+// Only sections that exist on the front page today. Add each new section here when it is built.
+export const frontPageLinks: MenuLink[] = [{ label: "What we supply", href: "/#divisions" }];
 
 export const contactLinks: MenuLink[] = [
   { label: `Call ${company.phoneDisplay}`, href: company.phoneHref },

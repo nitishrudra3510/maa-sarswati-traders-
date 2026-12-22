@@ -4,14 +4,16 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Adds `.is-in` to every `[data-reveal]` element the first time it scrolls into view.
+ * Adds `.is-in` to every `[data-reveal]`, `[data-mask]` and `[data-lines]` element the first time it scrolls into view.
  * It runs once per element. The CSS only hides these elements when `html.js` is set.
  */
 export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const items = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)");
+    const items = document.querySelectorAll<HTMLElement>(
+      ":is([data-reveal], [data-mask], [data-lines]):not(.is-in)",
+    );
     if (!("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-in"));
       return;
