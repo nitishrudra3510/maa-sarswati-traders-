@@ -77,3 +77,21 @@ Built the front page following the Welcome demo design: hero with shutter tile b
 Tested: typecheck, lint, build, Playwright 26 passed (menu, front page, reduced motion, no-JS). Screenshots at 360/390/768/1440, no sideways scroll. Fixed: Hindi division name cut at 768px; bottom bar spacer 1px short.
 
 The owner then decided to stop copying the demo design (see next entry). This version stays in git history.
+
+## Redesign, step 1: two design directions (waiting for owner choice)
+
+Owner decision (2026-12-22): the demo design in `handoff/design` is a reference for features and content only, not layout, colours, fonts or animation. Written into `CLAUDE.md` and `handoff/docs/03-design-system.md`.
+
+**Built** (development only, 404 on a production build)
+- `/dev/design-a`, "Harvest": deep green, marigold, warm white, clay. Fraunces (serif headings) + Tiro Devanagari Hindi (Hindi) + Mukta (body, Latin and Devanagari). Asymmetric editorial layout, pill buttons. Signature: wheat stalks grow in an arch-shaped field, then sway gently. Products as numbered division rows with a big Hindi name and product chips.
+- `/dev/design-b`, "Industrial": dark navy, white, steel grey, orange. Archivo (wide headings) + IBM Plex Sans Devanagari (body and Hindi). 12-column ruled grid, square buttons, orange call block in the header. Signature: product blocks drop into a stack, bottom row first, like loading a truck. Products as a ruled grid with division filter buttons.
+- Every product links to WhatsApp with a ready "send me today's rate for X" message, so no link is dead. Only confirmed facts are used (2012, 17 product lines, 3 divisions, Nawada).
+- The old dev page moved to a route group: `/dev/components` URL unchanged.
+
+**Checked**
+- Contrast by hand: A marigold on green 6.5, clay on warm white 5.65. B white on orange is only 3.58:1, so orange buttons use navy text (4.58:1), and small orange text uses `#c2410c` (5.18:1 on white).
+- Screenshots at 360, 390, 768, 1440: no sideways scroll. First review found the desktop-only header buttons showing on phones (scoped CSS beat Tailwind `hidden`; fixed by putting it in the components layer), B's filter buttons wrapping into broken borders (now a 2x2 grid on phones), and A's headline too big at 1440 (now two lines).
+- Browser check: phone menus open, close on Escape (focus back), close on link click; no touch target under 44px; reduced motion shows everything with no animation; without JS everything is visible.
+- typecheck, lint, build, Playwright 30/30 pass.
+
+**Next**: owner chooses A or B, then step 2 rebuilds tokens, shared components, header, phone menu, footer and the front page in that direction.
