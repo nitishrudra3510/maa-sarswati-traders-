@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order and delivery</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&amp;family=Baloo+2:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.ms{width:100%;container-type:inline-size;background:#fff;color:#1a2233;font-family:'Anek Latin','Baloo 2',system-ui,sans-serif;font-size:17px;line-height:1.5}
+.ms *{box-sizing:border-box;min-width:0}
+.ms h1,.ms h2,.ms h3,.ms h4,.ms p,.ms ul,.ms ol,.ms dl,.ms dd{margin:0;padding:0;list-style:none}
+.ms h1{font-size:clamp(34px,4.2cqw,58px);line-height:1.05;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.ms h2{font-size:clamp(27px,2.9cqw,40px);line-height:1.1;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.ms h3{font-size:21px;line-height:1.25;font-weight:700}
+.ms button,.ms input,.ms select,.ms textarea{font:inherit;color:inherit}
+.ms a{color:inherit}.ms .s{padding:clamp(36px,5cqw,76px) max(18px,5cqw)}.ms .sm{padding:24px max(18px,5cqw)}
+.ms .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--m,240px)),1fr))}
+.ms .r{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.ms .sp{justify-content:space-between}
+.ms .k{display:flex;flex-direction:column;gap:12px}.ms .lead{font-size:20px;max-width:38em}
+.ms .m{color:#4b566b}.ms .sml{font-size:15px}
+.ms .b{display:inline-block;min-height:48px;padding:11px 22px;border:2px solid #16306b;border-radius:6px;background:#16306b;color:#fff;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.ms .b:hover{filter:brightness(1.12)}.ms .o{background:transparent;color:#16306b}.ms .y{background:#f5b81c;border-color:#f5b81c;color:#1a2233}.ms .w{background:#fff;border-color:#fff;color:#1a2233}.ms .wo{background:transparent;border-color:#fff;color:#fff}.ms .gr{background:#17693a;border-color:#17693a}
+.ms .c{background:#fff;border:1px solid #cfd5e0;border-radius:8px;padding:20px}
+.ms .ln{border-top:1px solid #cfd5e0;padding:14px 0}.ms .chip{display:inline-block;padding:4px 10px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap}
+.ms label{display:block;font-weight:600;font-size:16px}.ms .f{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #7f8aa0;border-radius:6px;background:#fff;font-weight:400}
+.ms summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0;min-height:48px}.ms details{border-top:1px solid #cfd5e0}.ms details p{padding:0 0 18px;max-width:44em}
+.ms .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:var(--tw,640px);background:#fff;border:1px solid #cfd5e0;border-radius:8px}.ms .t th,.ms .t td{text-align:left;padding:13px 14px;border-bottom:1px solid #dfe3ea;vertical-align:top}.ms .t thead th{background:#eef1f6;font-size:15px}.ms .t tbody tr:last-child td,.ms .t tbody tr:last-child th{border-bottom:0}
+.ms .x{overflow-x:auto}.ms :focus-visible{outline:3px solid #f5b81c;outline-offset:2px}
+.ms .bar{display:none}.ms .two{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:flex-start}.ms .two>*{flex:1 1 320px}
+.ms .b,.ms .sg,.ms a.c{transition:transform .2s,box-shadow .2s,background .2s}.ms .b:active{transform:scale(.97)}.ms article:hover .sg,.ms a:hover>.sg{transform:translateY(-5px)}.ms a.c:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(15,31,71,.14)}
+.ms .sh>*{position:relative;overflow:hidden;border-radius:6px}.ms .sh>*::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#aeb6c4 0 8px,#7d879a 8px 10px);border-bottom:8px solid #f5b81c;transform:translateY(-102%);animation:shut 1s cubic-bezier(.7,0,.2,1) backwards}
+.ms .sh>*:nth-child(1)::after{animation-delay:.25s}.ms .sh>*:nth-child(2)::after{animation-delay:.5s}.ms .sh>*:nth-child(3)::after{animation-delay:.4s}.ms .sh>*:nth-child(4)::after{animation-delay:.65s}.ms .sh>*:nth-child(5)::after{animation-delay:.8s}.ms .sh>*:nth-child(6)::after{animation-delay:.9s}.ms .sh>*:nth-child(7)::after{animation-delay:1.05s}
+@keyframes shut{from{transform:none}}@keyframes rise{from{opacity:0;transform:translateY(34px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ms .up{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@supports (animation-timeline:view()){.ms main>.s:not(:first-child)>*,.ms .rv{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (prefers-reduced-motion:reduce){.ms *,.ms *::before,.ms *::after{animation:none!important;transition:none!important}}
+.ms .mo{display:none!important}
+@container (max-width:900px){.ms .mo{display:inline-flex!important}.ms .de{display:none!important}.ms .logo{flex:1 1 150px!important}}
+.ms .ad h2{font-size:23px}
+@container (max-width:700px){.ms .hs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:0 18px 8px 0;gap:14px!important}.ms .hs>*{flex:0 0 78%;scroll-snap-align:start}.ms .an{flex-direction:row!important;overflow-x:auto;flex:1 1 100%!important}.ms .an>*{flex:none;white-space:nowrap}.ms .q2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ms .q2 a{padding:12px 0!important}.ms .pg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}.ms .pg p{font-size:15px}.ms .pg .b{padding:11px 6px}.ms .bar{display:flex;position:sticky;bottom:0;z-index:5}}
+</style>
+</helmet>
+<div class="ms"><dc-import name="SiteHeader" active="" mode="business" hint-size="100%,170px"></dc-import>
+<main><section class="s" style="padding-top: 32px"><div style="display: flex; flex-wrap: wrap; gap: 28px 44px"><nav aria-label="My account" class="k an" style="flex: 1 1 200px; gap: 2px; max-width: 100%"><a href="Account.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Overview</a><a href="AccountEnquiries.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">My enquiries</a><a href="AccountQuote.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Quotations</a><a href="AccountOrders.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 700; background: #e6ebf5">Orders and delivery</a><a href="AccountPayments.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Bills and payments</a><a href="AccountSupport.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Complaints</a><a href="AccountLists.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Saved lists</a><a href="AccountProfile.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Profile and addresses</a><a href="AccountTeam.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">People in my business</a><a href="AccountSecurity.dc.html" style="padding: 12px 14px; border-radius: 6px; text-decoration: none; font-weight: 500; background: transparent">Security</a><a class="" style="padding: 12px 14px" href="Login.dc.html">Log out</a></nav><div style="flex: 999 1 560px"><div class="r sp"><h1>Order OR-0031</h1><span class="chip" style="background: #d5e6fb; color: #123a6b">On the way</span></div><div class="two" style="margin-top: 22px"><div><h2 style="margin-bottom: 12px">Delivery</h2><ol><li class="r ln" style="flex-wrap: nowrap"><span aria-hidden="true" style="flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #16306b; background: #16306b"></span><span style="flex: 1; font-weight: 500">Order confirmed</span><span class="m">21 Dec</span></li><li class="r ln" style="flex-wrap: nowrap"><span aria-hidden="true" style="flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #16306b; background: #16306b"></span><span style="flex: 1; font-weight: 500">Loaded and weighed</span><span class="m">22 Dec, 8:10</span></li><li class="r ln" style="flex-wrap: nowrap"><span aria-hidden="true" style="flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #16306b; background: #f5b81c"></span><span style="flex: 1; font-weight: 700">On the way</span><span class="m">22 Dec, 9:00</span></li><li class="r ln" style="flex-wrap: nowrap"><span aria-hidden="true" style="flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #a8b1c2; background: #ffffff"></span><span style="flex: 1; font-weight: 500">Delivered</span><span class="m"></span></li></ol></div><div class="k"><div class="c k"><h3>Truck and driver</h3><p>Vehicle: [NUMBER]</p><p>Driver: [NAME], [PHONE]</p><button type="button" class="b o" >Call driver</button></div><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 8; background: #dde3ec; color: #3b465b; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; font-size: 16px; ">Map with truck position, if you add GPS</div></div></div><h2 style="margin: 32px 0 14px">Items</h2><div class="x"><table class="t" style="width: 100%; --tw: 640px"><thead><tr><th scope="col" style="width: 34%">Item</th><th scope="col" style="width: 22%">Ordered</th><th scope="col" style="width: 22%">Loaded</th><th scope="col" style="width: 22%">Amount</th></tr></thead><tbody><tr><th scope="row">Cement</th><td>100 bags</td><td>100 bags</td><td>₹ [AMOUNT]</td></tr><tr><th scope="row">TMT steel</th><td>2 tonne</td><td>2 tonne</td><td>₹ [AMOUNT]</td></tr></tbody></table></div><div class="r" style="margin-top: 20px"><button type="button" class="b gr" >I received everything</button><a class="b o" href="Support.dc.html">Something is wrong</a><button type="button" class="b o" >Download bill</button></div><p class="sml m" style="margin-top: 14px">Sample data for the design</p></div></div></section></main>
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+<div class="de" style="position: sticky; bottom: 18px; z-index: 6; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 18px"><dc-import name="HelpBox" hint-size="320px,52px"></dc-import></div><nav class="bar" aria-label="Quick links" style="background: #ffffff; border-top: 1px solid #cfd5e0; justify-content: space-between; padding: 4px 8px"><a href="Main.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Home</a><a href="Products.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Products</a><a href="AiChat.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Ask AI</a><a href="Quote.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">My list</a><a href="Contact.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Call</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1833}}'>
+class Component extends DCLogic {
+state = {};
+vals() { return {}; }
+renderVals() { return { stop: e => e.preventDefault(), ...this.vals() }; }
+}
+</script>
+</body>
+</html>

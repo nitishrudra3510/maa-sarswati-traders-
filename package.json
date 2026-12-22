@@ -1,25 +1,31 @@
 {
-    "name": "maa-saraswati-traders",
-    "version": "1.0.0",
-    "scripts": {
-        "start": "node server.js"
-    },
-    "dependencies": {
-        "bcryptjs": "^3.0.2",
-        "express": "^4.21.2",
-        "mongoose": "^8.14.3"
-    },
-    "description": "Welcome to the official website of Maa Sarswati Traders. Click on any of the links below to access different sections of our website.",
-    "main": "script.js",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/nitishrudra3510/maa-saraswati-traders.git"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "ISC",
-    "bugs": {
-        "url": "https://github.com/nitishrudra3510/maa-saraswati-traders/issues"
-    },
-    "homepage": "https://github.com/nitishrudra3510/maa-saraswati-traders#readme"
+  "name": "maa-sarswati-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "test": "playwright test",
+    "test:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
 }

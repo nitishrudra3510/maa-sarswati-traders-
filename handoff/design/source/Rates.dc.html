@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today’s rates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&amp;family=Baloo+2:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.ms{width:100%;container-type:inline-size;background:#fff;color:#1a2233;font-family:'Anek Latin','Baloo 2',system-ui,sans-serif;font-size:17px;line-height:1.5}
+.ms *{box-sizing:border-box;min-width:0}
+.ms h1,.ms h2,.ms h3,.ms h4,.ms p,.ms ul,.ms ol,.ms dl,.ms dd{margin:0;padding:0;list-style:none}
+.ms h1{font-size:clamp(34px,4.2cqw,58px);line-height:1.05;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.ms h2{font-size:clamp(27px,2.9cqw,40px);line-height:1.1;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.ms h3{font-size:21px;line-height:1.25;font-weight:700}
+.ms button,.ms input,.ms select,.ms textarea{font:inherit;color:inherit}
+.ms a{color:inherit}.ms .s{padding:clamp(36px,5cqw,76px) max(18px,5cqw)}.ms .sm{padding:24px max(18px,5cqw)}
+.ms .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--m,240px)),1fr))}
+.ms .r{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.ms .sp{justify-content:space-between}
+.ms .k{display:flex;flex-direction:column;gap:12px}.ms .lead{font-size:20px;max-width:38em}
+.ms .m{color:#4b566b}.ms .sml{font-size:15px}
+.ms .b{display:inline-block;min-height:48px;padding:11px 22px;border:2px solid #16306b;border-radius:6px;background:#16306b;color:#fff;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.ms .b:hover{filter:brightness(1.12)}.ms .o{background:transparent;color:#16306b}.ms .y{background:#f5b81c;border-color:#f5b81c;color:#1a2233}.ms .w{background:#fff;border-color:#fff;color:#1a2233}.ms .wo{background:transparent;border-color:#fff;color:#fff}.ms .gr{background:#17693a;border-color:#17693a}
+.ms .c{background:#fff;border:1px solid #cfd5e0;border-radius:8px;padding:20px}
+.ms .ln{border-top:1px solid #cfd5e0;padding:14px 0}.ms .chip{display:inline-block;padding:4px 10px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap}
+.ms label{display:block;font-weight:600;font-size:16px}.ms .f{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #7f8aa0;border-radius:6px;background:#fff;font-weight:400}
+.ms summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0;min-height:48px}.ms details{border-top:1px solid #cfd5e0}.ms details p{padding:0 0 18px;max-width:44em}
+.ms .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:var(--tw,640px);background:#fff;border:1px solid #cfd5e0;border-radius:8px}.ms .t th,.ms .t td{text-align:left;padding:13px 14px;border-bottom:1px solid #dfe3ea;vertical-align:top}.ms .t thead th{background:#eef1f6;font-size:15px}.ms .t tbody tr:last-child td,.ms .t tbody tr:last-child th{border-bottom:0}
+.ms .x{overflow-x:auto}.ms :focus-visible{outline:3px solid #f5b81c;outline-offset:2px}
+.ms .bar{display:none}.ms .two{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:flex-start}.ms .two>*{flex:1 1 320px}
+.ms .b,.ms .sg,.ms a.c{transition:transform .2s,box-shadow .2s,background .2s}.ms .b:active{transform:scale(.97)}.ms article:hover .sg,.ms a:hover>.sg{transform:translateY(-5px)}.ms a.c:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(15,31,71,.14)}
+.ms .sh>*{position:relative;overflow:hidden;border-radius:6px}.ms .sh>*::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#aeb6c4 0 8px,#7d879a 8px 10px);border-bottom:8px solid #f5b81c;transform:translateY(-102%);animation:shut 1s cubic-bezier(.7,0,.2,1) backwards}
+.ms .sh>*:nth-child(1)::after{animation-delay:.25s}.ms .sh>*:nth-child(2)::after{animation-delay:.5s}.ms .sh>*:nth-child(3)::after{animation-delay:.4s}.ms .sh>*:nth-child(4)::after{animation-delay:.65s}.ms .sh>*:nth-child(5)::after{animation-delay:.8s}.ms .sh>*:nth-child(6)::after{animation-delay:.9s}.ms .sh>*:nth-child(7)::after{animation-delay:1.05s}
+@keyframes shut{from{transform:none}}@keyframes rise{from{opacity:0;transform:translateY(34px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ms .up{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@supports (animation-timeline:view()){.ms main>.s:not(:first-child)>*,.ms .rv{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (prefers-reduced-motion:reduce){.ms *,.ms *::before,.ms *::after{animation:none!important;transition:none!important}}
+.ms .mo{display:none!important}
+@container (max-width:900px){.ms .mo{display:inline-flex!important}.ms .de{display:none!important}.ms .logo{flex:1 1 150px!important}}
+.ms .ad h2{font-size:23px}
+@container (max-width:700px){.ms .hs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:0 18px 8px 0;gap:14px!important}.ms .hs>*{flex:0 0 78%;scroll-snap-align:start}.ms .an{flex-direction:row!important;overflow-x:auto;flex:1 1 100%!important}.ms .an>*{flex:none;white-space:nowrap}.ms .q2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ms .q2 a{padding:12px 0!important}.ms .pg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}.ms .pg p{font-size:15px}.ms .pg .b{padding:11px 6px}.ms .bar{display:flex;position:sticky;bottom:0;z-index:5}}
+</style>
+</helmet>
+<div class="ms"><dc-import name="SiteHeader" active="" mode="business" hint-size="100%,170px"></dc-import>
+<main><nav aria-label="Breadcrumb" class="sm sml r" style="gap: 8px; padding-bottom: 0"><a class="" href="Main.dc.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Today’s rates</span></nav><section class="s" style="padding-top: 20px"><div class="r sp"><div class="k" style="gap: 8px"><h1>Today’s rates</h1><p class="lead">Indicative rates at our Nawada store. Last updated [DATE, TIME].</p></div><a class="b" href="Quote.dc.html">Get an exact quote</a></div>
+<div class="g" style="--m: 200px; margin-top: 24px"><div><label for="f11-show-rates-for">Show rates for</label><select class="f" id="f11-show-rates-for"><option>Bulk buyers</option><option>Retail customers</option><option>Farmers selling to us</option></select></div><div><label for="f12-unit">Unit</label><select class="f" id="f12-unit"><option>Per quintal</option><option>Per kg</option><option>Per bag</option></select></div><div><label for="f13-your-district">Your district</label><input class="f" id="f13-your-district" type="text" placeholder="To include freight"></div></div></section><section class="sm" style=""><div class="r sp" style="margin-bottom: 26px"><div class="k" style="gap: 8px"><h2>Grain and pulses</h2></div></div><div class="x"><table class="t" style="width: 100%; --tw: 640px"><thead><tr><th scope="col" style="width: 30%">Product</th><th scope="col" style="width: 22%">Grade or type</th><th scope="col" style="width: 14%">Unit</th><th scope="col" style="width: 16%">Today</th><th scope="col" style="width: 18%">Last updated</th></tr></thead><tbody><tr><th scope="row">Wheat</th><td>[GRADE]</td><td>Quintal</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Rice</th><td>[GRADE]</td><td>Quintal</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Moong</th><td>[GRADE]</td><td>Quintal</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Chana</th><td>[GRADE]</td><td>Quintal</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Masoor</th><td>[GRADE]</td><td>Quintal</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Arhar / Toor dal</th><td>[GRADE]</td><td>Quintal</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr></tbody></table></div></section>
+<section class="sm" style=""><div class="r sp" style="margin-bottom: 26px"><div class="k" style="gap: 8px"><h2>Fertilizers</h2></div></div><div class="x"><table class="t" style="width: 100%; --tw: 640px"><thead><tr><th scope="col" style="width: 30%">Product</th><th scope="col" style="width: 22%">Grade or type</th><th scope="col" style="width: 14%">Unit</th><th scope="col" style="width: 16%">Today</th><th scope="col" style="width: 18%">Last updated</th></tr></thead><tbody><tr><th scope="row">Urea</th><td>[GRADE]</td><td>Bag</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">DAP</th><td>[GRADE]</td><td>Bag</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">NPK</th><td>[GRADE]</td><td>Bag</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Mixture fertilizers</th><td>[GRADE]</td><td>Bag</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Liquid fertilizers</th><td>[GRADE]</td><td>Bag</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr></tbody></table></div></section>
+<section class="sm" style=""><div class="r sp" style="margin-bottom: 26px"><div class="k" style="gap: 8px"><h2>Construction materials</h2></div></div><div class="x"><table class="t" style="width: 100%; --tw: 640px"><thead><tr><th scope="col" style="width: 30%">Product</th><th scope="col" style="width: 22%">Grade or type</th><th scope="col" style="width: 14%">Unit</th><th scope="col" style="width: 16%">Today</th><th scope="col" style="width: 18%">Last updated</th></tr></thead><tbody><tr><th scope="row">Cement</th><td>[GRADE]</td><td>[UNIT]</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">TMT steel</th><td>[GRADE]</td><td>[UNIT]</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr><tr><th scope="row">Pipes</th><td>[GRADE]</td><td>[UNIT]</td><td>₹ [RATE]</td><td>[DATE, TIME]</td></tr></tbody></table></div></section>
+<section class="s" style="background: #f2f4f8; "><div class="r sp" style="margin-bottom: 26px"><div class="k" style="gap: 8px"><h2>Get rate changes on WhatsApp</h2></div></div><div class="two"><form onSubmit="{{stop}}" class="g" style="--m: 220px; gap: 18px"><div><label for="f14-phone-number">Phone number</label><input class="f" id="f14-phone-number" type="tel" placeholder=""></div><div><label for="f15-products-to-follow">Products to follow</label><select class="f" id="f15-products-to-follow"><option>Wheat</option><option>Rice</option><option>Pulses</option><option>Fertilizers</option><option>Cement</option><option>TMT steel</option></select></div><div><label for="f16-how-often">How often</label><select class="f" id="f16-how-often"><option>Every morning</option><option>Only when it changes</option><option>Once a week</option></select></div><div style="grid-column: 1 / -1"><button type="submit" class="b">Send me rates</button></div></form><div><div><details><summary>Why is my quote different?</summary><p>Quantity, quality, freight and payment terms change the final rate.</p></details><details><summary>Are taxes included?</summary><p>[CONFIRM IF GST IS INCLUDED IN THESE RATES]</p></details><details><summary>How long is a rate valid?</summary><p>These rates are for information. A written quotation carries its own validity date.</p></details></div></div></div></section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+<div class="de" style="position: sticky; bottom: 18px; z-index: 6; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 18px"><dc-import name="HelpBox" hint-size="320px,52px"></dc-import></div><nav class="bar" aria-label="Quick links" style="background: #ffffff; border-top: 1px solid #cfd5e0; justify-content: space-between; padding: 4px 8px"><a href="Main.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Home</a><a href="Products.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Products</a><a href="AiChat.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Ask AI</a><a href="Quote.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">My list</a><a href="Contact.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Call</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2862}}'>
+class Component extends DCLogic {
+state = {};
+vals() { return {}; }
+renderVals() { return { stop: e => e.preventDefault(), ...this.vals() }; }
+}
+</script>
+</body>
+</html>
