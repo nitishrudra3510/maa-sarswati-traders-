@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/config/company";
 import { callLink, frontPageLinks, quoteLink, visibleLinks } from "@/config/menu";
+import { ListLink } from "@/features/enquiry/ListLink";
 import { MobileMenu } from "./MobileMenu";
 
 export const FRONT_HEADER_ID = "front-header";
@@ -34,9 +35,10 @@ export function FrontHeader({ solid = false }: { solid?: boolean }) {
             {callLink.label}
           </a>
         </nav>
-        <a href={quoteLink.href} target="_blank" rel="noopener noreferrer" className="btn btn-marigold hidden flex-none lg:inline-flex">
+        <ListLink />
+        <Link href={quoteLink.href} className="btn btn-marigold hidden flex-none lg:inline-flex">
           {quoteLink.label}
-        </a>
+        </Link>
         <MobileMenu />
       </div>
     </header>

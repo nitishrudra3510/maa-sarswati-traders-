@@ -216,3 +216,12 @@ Screenshots are in `review/` (ignored by git).
 - Title, description, canonical, Open Graph and Twitter tags per product. Share image only where an honest stock photo exists. `metadataBase` uses `NEXT_PUBLIC_SITE_URL` (set it on Vercel).
 - Every product card (front page and /products) links to its page through the Hindi name; the WhatsApp button sits above that link and still opens WhatsApp alone.
 - Tests: `tests/e2e/product-page.spec.ts` (one product, unknown product, card link). Two old tests updated, as cards now link. No screenshots, as asked.
+
+## Add to list and /quote (done)
+- "Add to list +" on every product card and product page (toggle). The list is saved in the browser (`ms-list-v1`), with quantity, unit and remove. Units come from the product's `units` in the database. Header shows "My list" with the count; "Get a quote" (header, hero) and the bottom bar "My list" now go to `/quote`.
+- `/quote`, 4 steps: Products, Contact, Delivery, Review. Business or home buyer, name, 10-digit mobile (spaces, +91 and 0 accepted), optional email and business name, city, state, needed-by date, note. Answers are kept in the browser after a refresh (`ms-quote-draft-v1`). Errors show beside each field.
+- One schema, `src/features/enquiry/schema.ts` (Zod 4, added to package.json), used by the form and again by the server action `submitEnquiry` in `actions.ts`.
+- Saving only through the `create_enquiry` function with the server admin client. `request_id` is made once per form, so sending twice gives one enquiry and the same MS number. Before saving, `use_limit`: 5 per hour per phone, 20 per hour per hashed IP (keys are HMAC hashes, no raw phone or IP stored). Hidden honeypot field `website`: a bot gets "thank you" and nothing is saved.
+- After saving: the real MS number is shown and the list and answers are cleared. If saving fails or the limit is hit: everything is kept and a WhatsApp link with the list is offered. Logs hold only an error code, never a phone number.
+- Not built: email (the function queues a `new_enquiry` row in `email_queue`; nothing sends it yet).
+- Tests `tests/e2e/quote.spec.ts`: full form with refresh, wrong phone, sending twice, honeypot, phone limit (6th refused), IP limit (21st refused), save failure with WhatsApp. Test enquiries use the name TEST and are deleted after each test. Menu test updated for `/quote`.

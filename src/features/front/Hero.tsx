@@ -65,7 +65,7 @@ export function Hero() {
             shops, building sites and families.
           </p>
           <div className="hero-fade mt-9 flex flex-wrap items-center gap-3 sm:gap-4" style={d(".55s")}>
-            <a href={company.quoteHref} target="_blank" rel="noopener noreferrer" className="btn btn-marigold">
+            <a href="/quote" className="btn btn-marigold">
               Get a quote
             </a>
             <a href="#divisions" className="btn btn-ghost">

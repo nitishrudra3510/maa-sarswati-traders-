@@ -10,7 +10,7 @@ import { company } from "./company";
 import { divisions } from "./catalogue";
 import { isDev } from "@/lib/env";
 
-export const builtRoutes = new Set<string>(["/", "/products"]);
+export const builtRoutes = new Set<string>(["/", "/products", "/quote"]);
 
 export type MenuLink = {
   label: string;
@@ -48,14 +48,14 @@ export const divisionNames: string[] = divisions.map((d) => d.nameEn);
 
 export const callLink: MenuLink = { label: "Call", hi: "फ़ोन करें", href: company.phoneHref };
 export const whatsappLink: MenuLink = { label: "WhatsApp", hi: "व्हाट्सऐप", href: company.whatsappHref };
-export const quoteLink: MenuLink = { label: "Get a quote", href: company.quoteHref };
+export const quoteLink: MenuLink = { label: "Get a quote", href: "/quote" };
 
 /** Bottom bar under 700px. */
 export const bottomBar = [
   { label: "Home", href: "/", icon: "home" },
   { label: "Products", href: "/products", icon: "grid" },
   { label: "Ask AI", href: "/ask", icon: "chat" },
-  { label: "My list", href: "/my-list", icon: "list" },
+  { label: "My list", href: "/quote", icon: "list" },
   { label: "Call", href: company.phoneHref, icon: "phone" },
 ] as const;
 

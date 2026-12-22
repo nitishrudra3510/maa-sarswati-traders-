@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard, PRODUCT_PHOTOS } from "@/components/site/ProductCard";
+import { AddToList } from "@/features/enquiry/AddToList";
 import { company } from "@/config/company";
 import { getProductBySlug, getProductExtras, listDivisions, listProducts, listRelated, type Product } from "@/features/products/queries";
 import { unitName } from "@/features/products/filters";
@@ -134,15 +135,18 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </div>
           )}
 
+          <div className="mt-8 flex flex-wrap gap-3">
+          <AddToList product={p} className="w-full sm:w-auto" />
           <a
             href={whatsapp(`Hello, please send me today's rate for ${p.name_en}.`)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask today’s rate for ${p.name_en} on WhatsApp`}
-            className="btn btn-marigold mt-8 w-full sm:w-auto"
+            className="btn btn-marigold w-full sm:w-auto"
           >
             Ask today’s rate <span className="arr" aria-hidden="true">→</span>
           </a>
+          </div>
 
           {description && (
             <section aria-labelledby="desc-h" className="mt-10">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/config/company";
+import { AddToList } from "@/features/enquiry/AddToList";
 import type { Product } from "@/features/products/queries";
 
 /** Stock photo, only where it honestly matches the product. Otherwise a colour block with the Hindi name. */
@@ -44,12 +45,13 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78v
         </h3>
         <p className="text-[18px] font-semibold">{p.name_en}</p>
         <p className="mt-1 text-[16px] text-[#4a5750]">{unitLabel(p.units)}</p>
+        <AddToList product={p} className="relative z-10 mt-6 w-full" />
         <a
           href={ask(p.name_en)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Ask today’s rate for ${p.name_en} on WhatsApp`}
-          className="btn btn-marigold relative z-10 mt-6 w-full"
+          className="btn btn-marigold relative z-10 mt-3 w-full"
         >
           Ask today’s rate <span className="arr" aria-hidden="true">→</span>
         </a>

@@ -185,7 +185,12 @@ export type Database = {
       ai_messages: Table<AiMessageRow, "chat_id" | "role" | "body">;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      /** Saves an enquiry and its items in one step. Returns the MS number. The same request_id returns the same number. */
+      create_enquiry: { Args: { p: Json; p_items: Json; p_customer?: string | null }; Returns: string };
+      /** Counts one hit. Returns false when the limit is over. */
+      use_limit: { Args: { p_key: string; p_max: number; p_seconds: number }; Returns: boolean };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
