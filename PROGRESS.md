@@ -69,3 +69,11 @@
 **Left**
 - Language switch (हिंदी में देखें), "Deliver to" place picker, search, list count: hidden until those features exist.
 - Each new page must add its route to `builtRoutes`.
+
+## Part 1, task 4: front page, first version (committed, then superseded)
+
+Built the front page following the Welcome demo design: hero with shutter tile board, farm-to-site truck story, division panels, numbers, who-you-are, account table, meet us, FAQ, call to action. Unconfirmed text, numbers, quality claims and photo slots are hidden on production builds; buttons to unbuilt pages fall back to Call / WhatsApp.
+
+Tested: typecheck, lint, build, Playwright 26 passed (menu, front page, reduced motion, no-JS). Screenshots at 360/390/768/1440, no sideways scroll. Fixed: Hindi division name cut at 768px; bottom bar spacer 1px short.
+
+The owner then decided to stop copying the demo design (see next entry). This version stays in git history.

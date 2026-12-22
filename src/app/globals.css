@@ -224,6 +224,23 @@ html.js [data-reveal] {
     transform 0.7s var(--ease-rise);
 }
 
+/*
+  Progressive disclosure. Without JS every panel is open and every text shows.
+  With JS, closed panels hide their body, and narrow screens show the active story text once.
+*/
+html:not(.js) .js-only {
+  display: none;
+}
+html.js [data-closed] .panel-body,
+html.js [data-closed].panel-body {
+  display: none;
+}
+@media (max-width: 899.98px) {
+  html.js .js-hide-narrow {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
