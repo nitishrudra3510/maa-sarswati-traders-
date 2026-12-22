@@ -1,5 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { connection } from "next/server";
 import type { DivisionRow, ProductImageRow, ProductRow, RateRow } from "@/lib/supabase/database.types";
 import { createPublicSupabase } from "@/lib/supabase/public";
 import { searchTokens, unitName, unitOrder, type FacetRow, type ProductFilters, type Universe } from "./filters";
@@ -16,6 +18,10 @@ async function safe<T>(label: string, run: () => Promise<T>): Promise<QueryResul
   try {
     return { ok: true, data: await run() };
   } catch (err) {
+    // Next.js uses errors to stop a prerender (for example "fetch() rejects when the prerender is
+    // complete"). They are not failed reads: pass them on, so they are never turned into an error
+    // page that could be saved in the page cache.
+    unstable_rethrow(err);
     const error = err instanceof Error ? err.message : "Unknown error";
     console.error(`[products] ${label} failed: ${error}`);
     return { ok: false, error };
@@ -117,11 +123,19 @@ async function runMatchIds(q: string): Promise<string[]> {
 
 /** Filtered, sorted products. Typed words are never cached, so visitors cannot fill the cache. */
 export function searchProducts(f: ProductFilters): Promise<QueryResult<Product[]>> {
-  return safe("searchProducts", () => (f.q ? runSearch(f) : cachedSearch(f)));
+  // Typed words are never cached, so this read must happen at request time, never in a prerender.
+  return safe("searchProducts", async () => {
+    if (!f.q) return cachedSearch(f);
+    await connection();
+    return runSearch(f);
+  });
 }
 
 export function matchingIds(q: string): Promise<QueryResult<string[]>> {
-  return safe("matchingIds", () => runMatchIds(q));
+  return safe("matchingIds", async () => {
+    await connection();
+    return runMatchIds(q);
+  });
 }
 
 // ---------- /products/[slug] ----------

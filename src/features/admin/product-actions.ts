@@ -74,8 +74,13 @@ export async function saveProduct(_prev: ProductFormState, form: FormData): Prom
 }
 
 // ---------- photos ----------
-function photoBack(productId: string, key: "photo" | "photo_error", value: string): never {
-  redirect(`/admin/products/${productId}?${key}=${value}#photos`);
+/** `file` (the picture's name) and `code` (a storage status code) are shown so the admin knows which photo failed and why. */
+function photoBack(productId: string, key: "photo" | "photo_error", value: string, extra?: { file?: string; code?: string | number }): never {
+  const q = new URLSearchParams({ [key]: value });
+  const file = extra?.file?.replace(/[\u0000-\u001f]/g, "").slice(0, 60);
+  if (file) q.set("f", file);
+  if (extra?.code !== undefined && /^\d{3}$/.test(String(extra.code))) q.set("c", String(extra.code));
+  redirect(`/admin/products/${productId}?${q.toString()}#photos`);
 }
 
 export async function uploadPhoto(form: FormData) {
@@ -84,11 +89,11 @@ export async function uploadPhoto(form: FormData) {
   if (!parsedId.success) redirect("/admin/products");
   const productId = parsedId.data;
 
-  const alt = z.string().trim().min(3).max(160).safeParse(text(form.get("alt")));
-  if (!alt.success) photoBack(productId, "photo_error", "alt");
   const file = form.get("file");
   if (!(file instanceof File) || file.size === 0) photoBack(productId, "photo_error", "file");
-  if (file.size > MAX_PHOTO_BYTES) photoBack(productId, "photo_error", "size");
+  const alt = z.string().trim().min(3).max(160).safeParse(text(form.get("alt")));
+  if (!alt.success) photoBack(productId, "photo_error", "alt", { file: file.name });
+  if (file.size > MAX_PHOTO_BYTES) photoBack(productId, "photo_error", "size", { file: file.name });
 
   const product = await db.from("products").select("id").eq("id", productId).maybeSingle();
   if (!product.data) redirect("/admin/products");
@@ -97,24 +102,27 @@ export async function uploadPhoto(form: FormData) {
     logFail("photo count", existing.error.code);
     photoBack(productId, "photo_error", "save");
   }
-  if ((existing.data?.length ?? 0) >= MAX_PHOTOS) photoBack(productId, "photo_error", "limit");
+  if ((existing.data?.length ?? 0) >= MAX_PHOTOS) photoBack(productId, "photo_error", "limit", { file: file.name });
 
   // The real file type is read from the bytes. The name and the browser's type are ignored.
   const webp = await toWebp(Buffer.from(await file.arrayBuffer()));
-  if (!webp) photoBack(productId, "photo_error", "type");
+  if (!webp) photoBack(productId, "photo_error", "type", { file: file.name });
 
   const path = `${productId}/${randomBytes(16).toString("hex")}.webp`;
   const up = await db.storage.from(BUCKET).upload(path, webp, { contentType: "image/webp", cacheControl: "31536000", upsert: false });
   if (up.error) {
-    logFail("photo upload", up.error.name);
-    photoBack(productId, "photo_error", "save");
+    const e = up.error as { name?: string; message?: string; statusCode?: string | number; status?: number };
+    console.error(`[admin] photo upload failed: status ${e.statusCode ?? e.status ?? "?"} ${e.name ?? ""}: ${e.message ?? ""} (${webp.length} bytes)`);
+    photoBack(productId, "photo_error", "storage", { file: file.name, code: e.statusCode ?? e.status });
   }
   const next = (existing.data?.[0]?.sort ?? -1) + 1;
   const row = await db.from("product_images").insert({ product_id: productId, path, alt: alt.data, sort: next });
   if (row.error) {
     logFail("photo row", row.error.code);
-    await db.storage.from(BUCKET).remove([path]);
-    photoBack(productId, "photo_error", "save");
+    // No file without its row: take the file back out.
+    const undo = await db.storage.from(BUCKET).remove([path]);
+    if (undo.error) logFail("photo undo", undo.error.name);
+    photoBack(productId, "photo_error", "save", { file: file.name });
   }
   refreshPublic();
   photoBack(productId, "photo", "added");
@@ -177,8 +185,9 @@ export async function deletePhoto(form: FormData) {
     logFail("photo delete", error?.code);
     photoBack(img.product_id, "photo_error", "save");
   }
-  const rm = await db.storage.from(BUCKET).remove([img.path]);
-  if (rm.error) logFail("photo file delete", rm.error.name);
+  let rm = await db.storage.from(BUCKET).remove([img.path]);
+  if (rm.error) rm = await db.storage.from(BUCKET).remove([img.path]); // one retry, so no file is left without its row
+  if (rm.error) logFail(`photo file delete (${img.path})`, rm.error.name);
   refreshPublic();
   photoBack(img.product_id, "photo", "deleted");
 }

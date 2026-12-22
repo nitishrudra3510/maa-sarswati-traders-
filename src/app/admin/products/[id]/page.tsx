@@ -27,7 +27,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
           <PageHead title={found.data.product.name_en} />
           {one(sp.saved) === "1" && <Notice tone="ok">Product added. You can add photos below.</Notice>}
           <ProductForm product={found.data.product} divisions={divisions.data} types={types} />
-          <PhotoManager productId={found.data.product.id} images={found.data.images} ok={one(sp.photo)} error={one(sp.photo_error)} />
+          <PhotoManager productId={found.data.product.id} images={found.data.images} ok={one(sp.photo)} error={one(sp.photo_error)} file={one(sp.f)} code={one(sp.c)} />
         </>
       )}
     </AdminShell>

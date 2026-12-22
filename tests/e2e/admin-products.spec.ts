@@ -50,10 +50,12 @@ async function asClient(u: TestUser) {
 const png = (color: string) => sharp({ create: { width: 900, height: 600, channels: 3, background: color } }).png().toBuffer();
 
 type Photo = { name: string; mimeType: string; buffer: Buffer };
-async function uploadPhoto(page: Page, file: Photo, alt: string) {
+/** Sends one photo and waits until the page has reloaded with `expectedCount` photos in the list. */
+async function uploadPhoto(page: Page, file: Photo, alt: string, expectedCount?: number) {
   await page.locator("#photo-file").setInputFiles(file);
   await page.locator("#photo-alt").fill(alt);
   await page.getByRole("button", { name: "Upload photo" }).click();
+  if (expectedCount !== undefined) await expect(page.getByLabel(/^Description of photo \d/)).toHaveCount(expectedCount);
 }
 
 test.describe.serial("admin products and settings", () => {
@@ -76,22 +78,34 @@ test.describe.serial("admin products and settings", () => {
     timingsBefore = t.data;
   });
 
+  // Runs even when a test fails. Each step is tried on its own, so one failure never skips the rest.
   test.afterAll(async () => {
     const db = admin();
-    if (productId) {
+    const step = async (what: string, run: () => PromiseLike<unknown>) => {
+      try {
+        await run();
+      } catch (err) {
+        console.error(`[test cleanup] ${what} failed: ${err instanceof Error ? err.message : "unknown"}`);
+      }
+    };
+    const removeFiles = async () => {
       const { data: files } = await db.storage.from("products").list(productId);
       if (files?.length) await db.storage.from("products").remove(files.map((f) => `${productId}/${f.name}`));
-      await db.from("change_log").delete().eq("table_name", "products").eq("row_id", productId);
-      await db.from("products").delete().eq("id", productId); // images go with it (cascade)
+    };
+    if (productId) {
+      await step("photo files", removeFiles);
+      await step("product log", () => db.from("change_log").delete().eq("table_name", "products").eq("row_id", productId));
+      await step("product", () => db.from("products").delete().eq("id", productId)); // images go with it (cascade)
+      await step("late photo files", removeFiles); // a photo still in flight when the product went away
     }
     if (timingsBefore) {
-      await db.from("settings").update(timingsBefore).eq("key", "timings");
-      await db.from("change_log").delete().eq("table_name", "settings").eq("row_id", "timings").in("actor_id", [owner.id, staff.id]);
+      await step("timings", () => db.from("settings").update(timingsBefore!).eq("key", "timings"));
+      await step("settings log", () => db.from("change_log").delete().eq("table_name", "settings").eq("row_id", "timings").in("actor_id", [owner?.id, staff?.id].filter(Boolean) as string[]));
     }
     for (const u of [staff, customer, owner]) {
       if (!u) continue;
-      await db.from("change_log").delete().eq("table_name", "profiles").eq("row_id", u.id);
-      await db.auth.admin.deleteUser(u.id);
+      await step("user log", () => db.from("change_log").delete().eq("table_name", "profiles").eq("row_id", u.id));
+      await step("user", () => db.auth.admin.deleteUser(u.id));
     }
   });
 
@@ -191,11 +205,12 @@ test.describe.serial("admin products and settings", () => {
   test("a fake image is refused, and alt text is required", async ({ page }) => {
     await signIn(page, staff);
     await page.goto(`/admin/products/${productId}`);
-    const upload = (file: Photo, alt: string) => uploadPhoto(page, file, alt);
+    const upload = (file: Photo, alt: string, count?: number) => uploadPhoto(page, file, alt, count);
 
     // Text pretending to be a PNG.
     await upload({ name: "evil.png", mimeType: "image/png", buffer: Buffer.from("<script>alert(1)</script> not a picture at all") }, "Fake photo");
     await expect(page.getByText("not a real JPG, PNG or WebP picture")).toBeVisible();
+    await expect(page.getByText("“evil.png”")).toBeVisible(); // the admin sees which file failed
     // A real GIF renamed to .jpg is refused too (not an allowed type).
     const gif = await sharp({ create: { width: 10, height: 10, channels: 3, background: "#f00" } }).gif().toBuffer();
     await upload({ name: "a.jpg", mimeType: "image/jpeg", buffer: gif }, "Gif photo");
@@ -216,13 +231,13 @@ test.describe.serial("admin products and settings", () => {
     test.skip(!!bucket.error, 'The "products" storage bucket does not exist in this Supabase project yet.');
     await signIn(page, staff);
     await page.goto(`/admin/products/${productId}`);
-    const upload = (file: Photo, alt: string) => uploadPhoto(page, file, alt);
+    const upload = (file: Photo, alt: string, count?: number) => uploadPhoto(page, file, alt, count);
 
     // Real pictures: a wide one is shrunk to 1600 px.
     const big = await sharp({ create: { width: 3000, height: 2000, channels: 3, background: "#c80" } }).jpeg().toBuffer();
-    await upload({ name: "big photo.JPG", mimeType: "image/jpeg", buffer: big }, "Wheat in sacks");
+    await upload({ name: "big photo.JPG", mimeType: "image/jpeg", buffer: big }, "Wheat in sacks", 1);
     await expect(page.getByText("Photo added.")).toBeVisible();
-    await upload({ name: "two.png", mimeType: "image/png", buffer: await png("#06c") }, "Second photo");
+    await upload({ name: "two.png", mimeType: "image/png", buffer: await png("#06c") }, "Second photo", 2);
     await expect(page.getByText("Photo added.")).toBeVisible();
 
     const imgs = (await admin().from("product_images").select("*").eq("product_id", productId).order("sort")).data!;
