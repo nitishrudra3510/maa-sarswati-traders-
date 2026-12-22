@@ -20,14 +20,14 @@ const STEPS: Step[] = [
   },
   {
     title: "Check and store",
-    text: "Each lot is checked and kept in our store until it is sold.",
+    text: "Goods are kept in our store until they are sold or sent.",
     photo: { src: "/photos/grain-sacks.jpg", alt: "Sacks of grain stacked together", focus: "50% 50%", tint: "18 55 42" },
-    block: { bg: "#1c4a39", ink: "#ffe28a", word: "भंडार" },
+    block: { bg: "#1c4a39", ink: "#ffe28a", word: "भंडारण" },
   },
   {
     title: "Load",
     text: "Orders are loaded on the truck, from a few bags to a full load.",
-    block: { bg: "#39445a", ink: "#ffffff", word: "लोड" },
+    block: { bg: "#a8432a", ink: "#ffffff", word: "लोडिंग" },
   },
   {
     title: "Deliver",
