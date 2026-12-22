@@ -47,3 +47,25 @@
 **Left**
 - Unconfirmed text is hidden on every build for now. Step 12 connects it to `settings.is_public`.
 - When a Content Security Policy is added (step 6), the small inline script that sets `html.js` needs a nonce or hash.
+
+## Part 1, task 3: menu bar and footer (done)
+
+**Built**
+- `src/config/menu.ts`: the only place for menu data (header, phone menu, bottom bar, help box, footer). `builtRoutes` lists pages that exist; today only `/`. A link to a page not built is **not rendered on a production build**. In development it shows with a dashed "soon" mark so the full menu can be reviewed.
+- `src/config/company.ts`: confirmed facts only (name, phone, email, place, owner, tagline, 2012).
+- `SiteHeader` (design SiteHeader/MenuOpen) for normal pages, put under `src/app/(site)/(pages)/`. Three rows on desktop; the menu row slides behind the header on scroll down and returns on scroll up (transform only).
+- `FrontHeader` (design Welcome) for `/`: navy bar with logo and on-page links.
+- Desktop dropdowns: real buttons with `aria-expanded`, open on click, close on Escape (focus back to the button), outside click and page change. Products menu shows colour tiles with Hindi names.
+- Phone menu under 900px: native modal `<dialog>`, full screen, page behind does not scroll, Tab wraps inside, Escape/Close/link click close it and focus returns to Menu. Groups open one at a time.
+- Bottom bar under 700px (Home, Products, Ask AI, My list, Call) with safe-area padding and a spacer so it never covers content. On a production build only Home and Call show for now.
+- `HelpBox` (700px and up), `SiteFooter`. Unconfirmed PIN, GSTIN and CIN are hidden on builds. The footer "Get rates on WhatsApp" phone form is replaced by a WhatsApp link with a ready message, because there is no backend for the form yet.
+
+**Tested**
+- typecheck, lint, build: pass
+- Playwright (production build, desktop and phone projects): 12 passed. Phone menu opens, focus stays inside over 12 Tabs, page scroll locked, Escape returns focus, Close and link click close it; bottom bar does not cover the footer; the front page has no links to unbuilt pages; desktop hides Menu button and bottom bar.
+- First run failed: Tab could leave the dialog to the browser bar. Fixed with a Tab wrap.
+- Screenshots: desktop Products dropdown, phone menu open and closed.
+
+**Left**
+- Language switch (हिंदी में देखें), "Deliver to" place picker, search, list count: hidden until those features exist.
+- Each new page must add its route to `builtRoutes`.

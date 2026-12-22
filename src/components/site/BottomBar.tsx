@@ -1,0 +1,47 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { bottomBar, canShow } from "@/config/menu";
+import { cn } from "@/lib/cn";
+import { Icon } from "./icons";
+import { NavLink } from "./NavLink";
+
+/**
+ * Bottom bar under 700px. A spacer of the same height sits before it in the page,
+ * so the bar never covers the end of the content.
+ */
+export function BottomBar() {
+  const pathname = usePathname();
+  const items = bottomBar.filter((i) => canShow(i.href));
+  if (items.length === 0) return null;
+  return (
+    <>
+      <div aria-hidden="true" className="h-[calc(64px+env(safe-area-inset-bottom))] min-[700px]:hidden" />
+      <nav
+        aria-label="Quick links"
+        className="on-dark fixed inset-x-0 bottom-0 z-30 border-t border-navy-deep bg-navy pb-[env(safe-area-inset-bottom)] text-white min-[700px]:hidden"
+      >
+        <ul className="flex">
+          {items.map((i) => {
+            const current = i.href === pathname;
+            return (
+              <li key={i.label} className="flex-1">
+                <NavLink
+                  href={i.href}
+                  current={current}
+                  className={cn(
+                    "flex h-16 flex-col items-center justify-center gap-0.5 text-[14px] font-semibold no-underline",
+                    current && "text-gold",
+                  )}
+                >
+                  <Icon name={i.icon} />
+                  {i.label}
+                </NavLink>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
+  );
+}
