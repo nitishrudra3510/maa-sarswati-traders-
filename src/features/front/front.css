@@ -185,3 +185,15 @@
     transform: scale(1.08);
   }
 }
+
+/* ---------- Phone menu: items appear one by one ---------- */
+@layer components {
+  dialog[open] .menu-item {
+    animation: menu-in 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+}

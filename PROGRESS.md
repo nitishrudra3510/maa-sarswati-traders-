@@ -153,3 +153,16 @@ Design A (Harvest) is the direction for the whole site. Design B (Industrial) is
 **Owner to check**
 - The "17 product lines" and "3 divisions" match the catalogue list. The photo shows other brand names; we do not name them in text.
 - Not tested: screenshots and Playwright (skipped on request).
+
+## Header, phone menu and footer restyled (done)
+
+**Built** (`FrontHeader.tsx`, `MobileMenu.tsx`, `SiteFooter.tsx`, `menu.ts`, menu animation in `front.css`)
+- Header: logo and name, Products, How it works, Sell your crop, Visit us, Call, marigold "Get a quote". Transparent over the hero, solid deep green after scrolling, fixed height. One line from 1024 px; below that, logo and Menu button.
+- Phone menu: full-screen deep green, large English and Hindi links appearing one by one, Call and WhatsApp at the bottom. Closes with Close, Escape or a link; page behind is locked; focus stays inside.
+- Footer: deep green, name, one line, address, phone, email, 3 divisions, section links. No PIN code, GSTIN, licences or timings, and no links to pages that do not exist.
+- `menu.ts` now holds only the links in use. Old header, desktop menu, dropdown menus and footer columns are removed. `public/logo.jpg` is 26 KB, so no new version was needed.
+- Menu Playwright test updated (link name, Call and WhatsApp check).
+
+**Owner to check**
+- Hindi menu words (उत्पाद, हमारा तरीका, अपनी फसल बेचें, दुकान पर आइए, फ़ोन करें, व्हाट्सऐप) and the footer line are my wording.
+- Not checked: screenshots (skipped on request), so please look at 360, 768 and 1024 px widths.

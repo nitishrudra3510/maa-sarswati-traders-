@@ -1,43 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import {
-  accountLinks,
-  canShow,
-  contactLinks,
-  frontPageLinks,
-  mainMenus,
-  modeLinks,
-  searchAction,
-  topLinks,
-  utilityLinks,
-  visibleLinks,
-  visibleMenus,
-} from "@/config/menu";
-import { cn } from "@/lib/cn";
-import { buttonClass } from "../ui/Button";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { company } from "@/config/company";
+import { callLink, frontPageLinks, visibleLinks, whatsappLink } from "@/config/menu";
 import { Icon } from "./icons";
-import { Logo } from "./Logo";
-import { NavLink } from "./NavLink";
 
-const rowLink = "block border-t border-line py-3.5 text-[19px] font-semibold no-underline";
+const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
- * Phone menu, under 900px. A native modal <dialog> fills the screen: focus stays inside,
+ * Phone menu, under 1024px. A native modal <dialog> fills the screen: focus stays inside,
  * the page behind cannot be scrolled, Escape closes it and focus returns to the Menu button.
- * It also closes on a page change and when the screen grows past 900px.
+ * It also closes after a link is used, on a page change and when the screen grows past 1024px.
  */
-export function MobileMenu({ dark = false }: { dark?: boolean }) {
+export function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const [group, setGroup] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const baseId = useId();
-
-  const menus = visibleMenus(mainMenus);
-  const onFront = pathname === "/";
+  const links = visibleLinks(frontPageLinks);
 
   // open / close the native dialog and lock page scroll
   useEffect(() => {
@@ -50,9 +32,7 @@ export function MobileMenu({ dark = false }: { dark?: boolean }) {
     } else if (!open && d.open) {
       d.close();
     }
-    if (!open) {
-      root.style.overflow = "";
-    }
+    if (!open) root.style.overflow = "";
   }, [open]);
 
   // close when the page changes
@@ -60,12 +40,11 @@ export function MobileMenu({ dark = false }: { dark?: boolean }) {
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
-    setGroup(null);
   }
 
-  // close if the screen becomes wide (menu row shows again)
+  // close if the screen becomes wide (the header row shows again)
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 900px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => mq.matches && setOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -93,7 +72,7 @@ export function MobileMenu({ dark = false }: { dark?: boolean }) {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className={cn(dark ? "btn btn-ghost px-5" : buttonClass("outline"), dark ? "" : "px-3.5", "min-[900px]:hidden")}
+        className="btn btn-ghost flex-none px-5 lg:hidden"
       >
         <Icon name="menu" className="size-5" />
         Menu
@@ -110,9 +89,9 @@ export function MobileMenu({ dark = false }: { dark?: boolean }) {
         onKeyDown={(e) => {
           // keep Tab inside the menu: wrap from last to first and back
           if (e.key !== "Tab") return;
-          const items = [
-            ...e.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled])"),
-          ].filter((el) => el.offsetParent !== null);
+          const items = [...e.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")].filter(
+            (el) => el.offsetParent !== null,
+          );
           const first = items[0];
           const last = items[items.length - 1];
           if (!first || !last) return;
@@ -128,128 +107,48 @@ export function MobileMenu({ dark = false }: { dark?: boolean }) {
           // a link inside was used: close (covers same-page # links)
           if ((e.target as HTMLElement).closest("a")) setOpen(false);
         }}
-        className="on-light m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-cream p-0 text-ink backdrop:bg-navy-deep/60 open:animate-rise"
+        className="on-dark m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-forest p-0 text-white backdrop:bg-forest"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-cream px-[18px] py-3">
-          <Logo />
-          <button type="button" onClick={close} className={cn(buttonClass("outline"), "px-3.5")} autoFocus>
-            <Icon name="close" className="size-5" />
-            Close
-          </button>
-        </div>
-
-        <nav aria-label="Menu" className="px-[18px] pt-2 pb-10">
-          {visibleLinks(modeLinks).length > 0 && (
-            <div className="flex gap-2 py-2">
-              {visibleLinks(modeLinks).map((l) => (
-                <NavLink key={l.href} href={l.href} current={pathname === l.href} className={cn(buttonClass("outline"), "flex-1 px-2 text-[16px]")}>
-                  {l.label}
-                </NavLink>
-              ))}
-            </div>
-          )}
-
-          {canShow(searchAction) && (
-            <form action={searchAction} role="search" className="py-2">
-              <label htmlFor={`${baseId}-q`} className="sr-only">
-                Search products
-              </label>
-              <input
-                id={`${baseId}-q`}
-                name="q"
-                type="search"
-                placeholder="Search products"
-                className="block min-h-12 w-full rounded-ctl border border-field-line bg-card px-3 text-[17px]"
-              />
-            </form>
-          )}
-
-          {onFront && (
-            <>
-              <p className="pt-3 pb-1 text-[15px] font-semibold text-muted">On this page</p>
-              {frontPageLinks.map((l) => (
-                <NavLink key={l.href} href={l.href} className={rowLink}>
-                  {l.label}
-                </NavLink>
-              ))}
-            </>
-          )}
-
-          {menus.map((m, i) => {
-            const isOpen = group === i;
-            const panelId = `${baseId}-g${i}`;
-            return (
-              <div key={m.label} className="border-t border-line">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setGroup(isOpen ? null : i)}
-                  className="flex min-h-12 w-full items-center justify-between py-3 text-left text-[19px] font-semibold"
-                >
-                  {m.label}
-                  <span aria-hidden="true" className={cn("transition-transform", isOpen && "rotate-180")}>
-                    ▾
-                  </span>
-                </button>
-                {isOpen && (
-                  <div id={panelId} className="pb-3 pl-3.5">
-                    {m.groups.map((g) => (
-                      <div key={g.title} className="py-1">
-                        {g.href ? (
-                          <NavLink href={g.href} className="block py-2.5 text-[18px] font-semibold no-underline">
-                            {g.title}
-                          </NavLink>
-                        ) : (
-                          <p className="py-2.5 text-[18px] font-semibold">{g.title}</p>
-                        )}
-                        <div className={cn("gap-2 pb-2", g.links.some((l) => l.tile) ? "grid grid-cols-3" : "flex flex-wrap")}>
-                          {g.links.map((l) =>
-                            l.tile ? (
-                              <NavLink
-                                key={l.label}
-                                href={l.href}
-                                className="flex min-h-[70px] flex-col items-center justify-center rounded-ctl p-1 text-center no-underline"
-                                style={{ background: l.tile.bg, color: l.tile.ink }}
-                              >
-                                <span lang="hi" className="font-hindi text-[19px] leading-[1.45] font-extrabold">
-                                  {l.hi}
-                                </span>
-                                <span className="text-[13px] leading-tight font-semibold">{l.label}</span>
-                              </NavLink>
-                            ) : (
-                              <NavLink
-                                key={l.label}
-                                href={l.href}
-                                className="inline-flex min-h-11 items-center rounded-ctl border border-line bg-card px-3 no-underline"
-                              >
-                                {l.label}
-                              </NavLink>
-                            ),
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-          {[...visibleLinks(topLinks), ...visibleLinks(utilityLinks), ...visibleLinks(accountLinks)].map((l) => (
-            <NavLink key={l.label} href={l.href} current={pathname === l.href} className={rowLink}>
-              {l.label}
-            </NavLink>
-          ))}
-
-          <div className="mt-4 grid gap-3 border-t border-line pt-5">
-            {contactLinks.map((l, i) => (
-              <NavLink key={l.href} href={l.href} className={buttonClass(i === 0 ? "primary" : "green")}>
-                {l.label}
-              </NavLink>
-            ))}
+        <div className="flex h-full flex-col">
+          <div className="px-page flex h-[72px] flex-none items-center justify-between gap-3">
+            <span className="flex min-w-0 items-center gap-3">
+              <Image src="/logo.jpg" alt="" width={44} height={44} className="size-11 flex-none rounded-full object-cover" />
+              <span className="font-display text-[18px] leading-tight font-semibold">Maa Sarswati</span>
+            </span>
+            <button type="button" onClick={close} className="btn btn-ghost px-5" autoFocus>
+              <Icon name="close" className="size-5" />
+              Close
+            </button>
           </div>
-        </nav>
+
+          <nav aria-label="Menu" className="px-page min-h-0 flex-1 overflow-y-auto overscroll-contain py-4">
+            <ul>
+              {links.map((l, i) => (
+                <li key={l.href} className="menu-item border-b border-white/20" style={item(i)}>
+                  <a href={l.href} className="flex min-h-[64px] flex-col justify-center py-3 no-underline">
+                    <span className="font-display text-[clamp(28px,8vw,40px)] leading-[1.1] font-semibold">{l.label}</span>
+                    {l.hi && (
+                      <span lang="hi" className="font-hindi mt-1 text-[18px] leading-[1.5] text-cream-text">
+                        {l.hi}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="menu-item px-page grid flex-none grid-cols-2 gap-3 pt-3 pb-[max(20px,env(safe-area-inset-bottom))]" style={item(links.length)}>
+            <a href={callLink.href} className="btn btn-marigold">
+              <Icon name="phone" className="size-5" />
+              {callLink.label}
+              <span className="sr-only"> {company.phoneDisplay}</span>
+            </a>
+            <a href={whatsappLink.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              {whatsappLink.label}
+            </a>
+          </div>
+        </div>
       </dialog>
     </>
   );

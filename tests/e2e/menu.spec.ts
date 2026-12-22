@@ -40,8 +40,13 @@ test.describe("phone menu", () => {
 
     // a link inside closes it
     await menuButton.click();
-    await dialog.getByRole("link", { name: "How we work" }).click();
+    await dialog.getByRole("link", { name: "How it works" }).click();
     await expect(dialog).toBeHidden();
+
+    // call and WhatsApp buttons sit at the bottom of the menu
+    await menuButton.click();
+    await expect(dialog.getByRole("link", { name: /^Call/ })).toHaveAttribute("href", "tel:+918434109055");
+    await expect(dialog.getByRole("link", { name: "WhatsApp" })).toBeVisible();
   });
 
   test("bottom bar shows and does not cover the end of the page", async ({ page }) => {
