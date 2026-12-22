@@ -166,3 +166,23 @@ Design A (Harvest) is the direction for the whole site. Design B (Industrial) is
 **Owner to check**
 - Hindi menu words (उत्पाद, हमारा तरीका, अपनी फसल बेचें, दुकान पर आइए, फ़ोन करें, व्हाट्सऐप) and the footer line are my wording.
 - Not checked: screenshots (skipped on request), so please look at 360, 768 and 1024 px widths.
+
+## Front page visual review (done)
+
+**Fixed**
+- Shops tile: the Hindi word दुकान was clipped and ran into the title. It is now centred and sized to the tile.
+- Step 2 photo (grain sacks) was almost black. Brightened and warmed with a CSS filter.
+- Farm to Site on desktop with reduced motion: steps now sit in two columns, so the right half is no longer empty. Motion users still get the sticky photo.
+- Division cards: product names now always show on desktop (they were hidden until hover, which left an empty band).
+- Popular products now has a cream background, so it no longer looks like the Divisions section above it.
+- Phone: the strip under the footer (space for the bottom bar) is now green, not cream.
+- Tests: replaced 5 stale tests (old truck story, old "Who are you" panel) with tests for the current page; added no-sideways-scroll checks at 360, 390, 768, 1024 and 1440 px.
+
+**Checked by script**: no sideways scroll at 360, 390, 768, 1024, 1440; no broken images (only hidden lazy ones); every in-page link has a target; WhatsApp links carry a message. Header at 1024 px is one line.
+
+**Still weak**
+- Step 3 "Load" has a colour block with a Hindi word, no photo, until the owner has one.
+- Sell your crop photo is very dark; it reads as a plain green band.
+- The grain-sacks photo is a black and white stock picture, so the filter gives it a sepia look.
+
+Screenshots are in `review/` (ignored by git).

@@ -12,61 +12,58 @@ test.describe("front page", () => {
     await expect(page.locator("[data-unconfirmed]")).toHaveCount(0);
   });
 
-  test("truck story pauses, and choosing a stop pauses it", async ({ page }) => {
+  test("every section is on the page and in order", async ({ page }) => {
     await page.goto("/");
-    const story = page.locator("#work");
-    const pause = story.getByRole("button", { name: "Pause" });
-    await expect(pause).toBeVisible();
-    await pause.click();
-    await expect(story.getByRole("button", { name: "Play" })).toBeVisible();
-    await story.getByRole("button", { name: "Play" }).click();
-    await story.getByRole("button", { name: /We store/ }).click();
-    await expect(story.getByRole("button", { name: /We store/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(story.getByRole("button", { name: "Play" })).toBeVisible();
+    for (const id of ["divisions", "products", "farm-to-site", "who-we-serve", "sell-your-crop", "visit-shop"]) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Grain from");
   });
 
-  test("division panels open on tap", async ({ page }) => {
+  test("division and tile links open WhatsApp with a message", async ({ page }) => {
     await page.goto("/");
-    const fert = page.getByRole("button", { name: /Fertilizers/ }).first();
-    await fert.click();
-    await expect(fert).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByText("For farmers before each season")).toBeVisible();
-    await expect(page.getByText("Bought from farmers and suppliers.")).toBeHidden();
+    const links = page.locator("#divisions a, #who-we-serve a");
+    expect(await links.count()).toBe(8);
+    for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+      expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    }
   });
 
-  test("who you are switches the answer", async ({ page }) => {
+  test("every in-page link points to a section that exists", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: /I am a farmer/ }).click();
-    await expect(page.getByText("Offer your crop with photos")).toBeVisible();
-    await expect(page.getByText("Bulk quotations in writing")).toBeHidden();
+    const hrefs = await page.locator('a[href^="/#"], a[href^="#"]').evaluateAll((els) => els.map((e) => e.getAttribute("href") as string));
+    for (const h of new Set(hrefs)) {
+      await expect(page.locator(`#${h.split("#")[1]}`)).toHaveCount(1);
+    }
   });
 
-  test("no sideways scroll at 360px", async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto("/");
-    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(sw).toBeLessThanOrEqual(360);
-  });
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    test(`no sideways scroll at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(sw).toBeLessThanOrEqual(width);
+    });
+  }
 });
 
 test.describe("front page with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("story does not play by itself and content is visible", async ({ page }) => {
+  test("all four steps show their own picture", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#work").getByRole("button", { name: "Play" })).toBeVisible();
-    const opacity = await page.locator("#who").evaluate((el) => getComputedStyle(el).opacity);
-    expect(opacity).toBe("1");
+    const steps = page.locator("#farm-to-site .fs-step");
+    await expect(steps).toHaveCount(4);
+    for (let i = 0; i < 4; i++) await expect(steps.nth(i).locator(".fs-inline")).toBeVisible();
   });
 });
 
 test.describe("front page without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("all sections and panel texts are visible", async ({ page }) => {
+  test("headings and division names are visible", async ({ page }) => {
     await page.goto("/");
-    for (const id of ["#work", "#what", "#who"]) {
-      expect(await page.locator(id).evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    for (const id of ["#divisions", "#farm-to-site", "#who-we-serve"]) {
+      await expect(page.locator(id)).toBeVisible();
     }
-    await expect(page.getByText("For farmers before each season")).toBeVisible();
-    await expect(page.getByText("Offer your crop with photos")).toBeVisible();
+    await expect(page.getByText("Wheat · Rice · Moong")).toBeVisible();
   });
 });

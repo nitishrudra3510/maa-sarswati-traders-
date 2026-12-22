@@ -127,18 +127,6 @@
     .dv-panel:is(:hover, :has(:focus-visible)) .dv-photo { transform: scale(1.07); }
     .dv-panel:is(:hover, :has(:focus-visible)) .dv-arrow { transform: translateX(6px); }
   }
-  @media (min-width: 1024px) and (hover: hover) {
-    .dv-names {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
-    }
-    .dv-panel:is(:hover, :has(:focus-visible)) .dv-names {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.15s;
-    }
-  }
 
   /* ---------- Product carousel ---------- */
   .pc-track {
@@ -196,4 +184,14 @@
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: none; }
   }
+}
+
+/* Farm to site, desktop: steps in two columns by default (reduced motion, no JS).
+   With JS and motion they become one scrolling column beside the sticky photo. */
+@media (min-width: 1024px) {
+  .fs-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 64px; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html.js .fs-steps { grid-column: span 6; display: flex; flex-direction: column; row-gap: 0; }
+  html.js .fs-step { min-height: 62vh; justify-content: center; }
 }

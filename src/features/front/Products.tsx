@@ -26,7 +26,7 @@ const ask = (name: string) =>
 
 export function Products() {
   return (
-    <section id="products" aria-labelledby="products-h" className="scroll-mt-20 bg-sand py-[clamp(64px,8vw,128px)] text-dark">
+    <section id="products" aria-labelledby="products-h" className="scroll-mt-20 bg-cream py-[clamp(64px,8vw,128px)] text-dark">
       <div className="px-page max-w-[52em]">
         <p className="text-[15px] font-semibold tracking-[.16em] text-clay uppercase">Popular products</p>
         <h2 id="products-h" data-lines className="mt-4 text-[clamp(34px,4.4vw,64px)] leading-[1.06] tracking-[-0.025em]">

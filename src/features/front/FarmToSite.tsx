@@ -7,7 +7,7 @@ type Step = {
   title: string;
   text: string;
   /** Stock photo. Without one, a colour block with a Hindi word is used. */
-  photo?: { src: string; alt: string; focus: string; tint?: string };
+  photo?: { src: string; alt: string; focus: string; lift?: boolean };
   block: { bg: string; ink: string; word: string };
 };
 
@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     title: "Check and store",
     text: "Goods are kept in our store until they are sold or sent.",
-    photo: { src: "/photos/grain-sacks.jpg", alt: "Sacks of grain stacked together", focus: "50% 50%", tint: "18 55 42" },
+    photo: { src: "/photos/grain-sacks.jpg", alt: "Sacks of grain stacked together", focus: "50% 50%", lift: true },
     block: { bg: "#1c4a39", ink: "#ffe28a", word: "भंडारण" },
   },
   {
@@ -51,11 +51,8 @@ function Media({ step, sizes, priority = false }: { step: Step; sizes: string; p
             quality={70}
             priority={priority}
             className="object-cover"
-            style={{ objectPosition: photo.focus }}
+            style={{ objectPosition: photo.focus, filter: photo.lift ? "brightness(2.4) contrast(1.05) sepia(.55) saturate(1.2)" : undefined }}
           />
-          {photo.tint && (
-            <span aria-hidden="true" className="absolute inset-0" style={{ background: `rgb(${photo.tint} / .55)` }} />
-          )}
         </>
       ) : (
         <span
@@ -102,7 +99,7 @@ export function FarmToSite() {
       </div>
 
       <div className="px-page mt-[clamp(32px,4vw,56px)] grid gap-x-14 lg:grid-cols-12">
-        <ol className="fs-steps m-0 flex list-none flex-col gap-12 p-0 sm:gap-14 lg:col-span-6 lg:gap-0">
+        <ol className="fs-steps m-0 flex list-none flex-col gap-12 p-0 sm:gap-14">
           {STEPS.map((s, i) => (
             <li
               key={s.title}
@@ -111,7 +108,7 @@ export function FarmToSite() {
                 refs.current[i] = el;
               }}
               data-active={active === i ? "" : undefined}
-              className="fs-step flex flex-col gap-5 lg:min-h-[62vh] lg:justify-center"
+              className="fs-step flex flex-col gap-5"
             >
               <div className="fs-inline relative aspect-[4/3] overflow-hidden rounded-[22px] bg-forest-2">
                 <Media step={s} sizes="(min-width: 640px) 80vw, 100vw" />

@@ -53,3 +53,6 @@ next-env.d.ts
 
 # full-size stock photo originals (large; sources in docs/photo-credits.md)
 assets/photo-originals/
+
+# visual review shots
+/review/

@@ -17,7 +17,7 @@ export function BottomBar() {
   return (
     <>
       {/* 64px bar + 1px top border */}
-      <div aria-hidden="true" className="h-[calc(65px+env(safe-area-inset-bottom))] min-[700px]:hidden" />
+      <div aria-hidden="true" className="on-dark h-[calc(65px+env(safe-area-inset-bottom))] bg-forest min-[700px]:hidden" />
       <nav
         aria-label="Quick links"
         className="on-dark fixed inset-x-0 bottom-0 z-30 border-t border-forest-2 bg-forest pb-[env(safe-area-inset-bottom)] text-white min-[700px]:hidden"

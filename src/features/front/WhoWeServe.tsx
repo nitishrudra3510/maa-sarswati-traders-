@@ -118,7 +118,7 @@ export function WhoWeServe() {
                 </>
               ) : (
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-marigold">
-                  <span lang="hi" className="absolute top-[8%] right-[8%] font-display text-[clamp(64px,9vw,120px)] leading-[1.3] font-bold text-dark/25">
+                  <span lang="hi" className="absolute inset-x-0 top-[6%] text-center font-display text-[clamp(44px,6vw,96px)] leading-[1.3] font-bold text-dark/25">
                     {t.word}
                   </span>
                 </span>
