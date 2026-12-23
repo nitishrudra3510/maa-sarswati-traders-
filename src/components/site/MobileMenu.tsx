@@ -75,7 +75,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="btn btn-ghost flex-none px-5 xl:hidden"
+        className="btn btn-ghost flex-none px-4 sm:px-5 xl:hidden"
       >
         <Icon name="menu" className="size-5" />
         Menu

@@ -30,8 +30,26 @@ export function HeroMotion({ heroId, headerId }: { heroId: string; headerId: str
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Start the wheat sway after load, when the browser is idle. Pause it while the hero is not on screen.
+    const root = document.documentElement;
+    let idle = 0;
+    const start = () => {
+      idle = window.setTimeout(() => root.classList.add("wf-live"), 1800);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    const io = hero
+      ? new IntersectionObserver((entries) => hero.classList.toggle("wf-off", !entries[0]?.isIntersecting))
+      : null;
+    if (hero) io?.observe(hero);
+
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("load", start);
+      window.clearTimeout(idle);
+      io?.disconnect();
+      root.classList.remove("wf-live");
       if (frame) cancelAnimationFrame(frame);
     };
   }, [heroId, headerId]);

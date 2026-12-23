@@ -16,6 +16,14 @@
     animation: hero-fade 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
     animation-delay: var(--d, 0s);
   }
+  /* The biggest text of the hero (the LCP element). It slides but never starts invisible and has no delay,
+     so the browser can count it as painted at once. */
+  .hero-slide {
+    animation: hero-slide 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+  }
+  @keyframes hero-slide {
+    from { transform: translateY(16px); }
+  }
   @keyframes hero-rise {
     from { transform: translateY(105%); }
   }
@@ -30,11 +38,18 @@
     animation: wf-grow 1.7s cubic-bezier(0.22, 0.8, 0.25, 1) backwards;
     animation-delay: var(--gd, 0.2s);
   }
+  /* The endless sway starts only after the page has loaded (HeroMotion adds .wf-live), and pauses while the
+     hero is off screen (.wf-off). SVG transforms run on the main thread, so this keeps them out of the way
+     of the first paint and of scrolling. */
   .wf-sway {
     transform-box: fill-box;
     transform-origin: 50% 100%;
+  }
+  html.wf-live .wf-sway {
     animation: wf-sway var(--sd, 7s) ease-in-out infinite alternate;
-    animation-delay: calc(var(--gd, 0.2s) + 1.7s);
+  }
+  html.wf-live .wf-off .wf-sway {
+    animation-play-state: paused;
   }
   .wf-leaf {
     transform-box: fill-box;

@@ -3,7 +3,7 @@ import { company } from "@/config/company";
 import { getContact } from "@/features/settings/queries";
 import { divisionNames, frontPageLinks, visibleLinks } from "@/config/menu";
 
-const link = "inline-block py-2 no-underline hover:underline hover:underline-offset-4";
+const link = "inline-flex min-h-11 items-center no-underline hover:underline hover:underline-offset-4";
 
 /**
  * Footer on deep green. Contact details come from settings: a hidden or empty value is not drawn.

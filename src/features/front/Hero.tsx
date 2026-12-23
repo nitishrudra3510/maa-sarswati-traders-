@@ -62,7 +62,7 @@ export async function Hero() {
           <p lang="hi" className="hero-fade mt-5 font-display text-[clamp(22px,2.2vw,32px)] leading-[1.5] font-semibold text-cream-text" style={d(".35s")}>
             अनाज · खाद · निर्माण सामग्री
           </p>
-          <p className="hero-fade mt-4 max-w-[33em] text-[clamp(17px,1.35vw,19px)] leading-[1.65] text-[#dfe7dc]" style={d(".45s")}>
+          <p className="hero-slide mt-4 max-w-[33em] text-[clamp(17px,1.35vw,19px)] leading-[1.65] text-[#dfe7dc]">
             Since {company.since} we have bought crops from farmers, and supplied grain, khad, cement and steel to traders,
             shops, building sites and families.
           </p>

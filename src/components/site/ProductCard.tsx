@@ -15,6 +15,9 @@ export const PRODUCT_PHOTOS: Record<string, { src: string; alt: string; focus: s
 const UNIT_LABEL: Record<string, string> = { quintal: "Per quintal", kg: "Per kg", tonne: "Per tonne", bags: "Per bag", litre: "Per litre", pcs: "Per piece" };
 const unitLabel = (units: string[]) => (units[0] ? (UNIT_LABEL[units[0]] ?? `Per ${units[0]}`) : "");
 
+/** Hindi word on a colour tile: as big as 104px, but smaller for long names so it always fits the tile width. */
+const tileFont = (hi: string) => `min(104px, ${(78 / (Math.max([...hi].length, 4) * 0.7)).toFixed(1)}cqi)`;
+
 const ask = (name: string) => `Hello, please send me today's rate for ${name}.`;
 
 /** Product card of the front page. No price is shown: the button asks for today's rate on WhatsApp. */
@@ -22,15 +25,15 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 30vw, 78v
   const photo = PRODUCT_PHOTOS[p.slug];
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white">
-      <div className="relative aspect-[4/3] overflow-hidden" style={{ background: p.tile_bg }}>
+      <div className="relative aspect-[4/3] overflow-hidden" style={{ background: p.tile_bg, containerType: "inline-size" }}>
         {photo ? (
           <Image src={photo.src} alt={photo.alt} fill sizes={sizes} quality={70} className="object-cover" style={{ objectPosition: photo.focus }} />
         ) : (
           <span
             aria-hidden="true"
             lang="hi"
-            className="absolute inset-0 flex items-center justify-center font-display text-[clamp(64px,7vw,104px)] leading-[1.3] font-bold"
-            style={{ color: p.tile_ink }}
+            className="absolute inset-0 flex items-center justify-center px-3 text-center font-display leading-[1.3] font-bold"
+            style={{ color: p.tile_ink, fontSize: tileFont(p.name_hi) }}
           >
             {p.name_hi}
           </span>

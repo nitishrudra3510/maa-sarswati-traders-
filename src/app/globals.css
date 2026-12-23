@@ -51,9 +51,9 @@
   --color-slat: #aeb6c4;
   --color-slat-dark: #7d879a;
 
-  --font-sans: var(--font-hind), system-ui, sans-serif;
-  --font-display: var(--font-poppins), var(--font-hind), system-ui, sans-serif;
-  --font-hindi: var(--font-hind), "Noto Sans Devanagari", sans-serif;
+  --font-sans: var(--font-hind), var(--font-hind-hi), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-poppins-hi), var(--font-hind), var(--font-hind-hi), system-ui, sans-serif;
+  --font-hindi: var(--font-hind), var(--font-hind-hi), "Noto Sans Devanagari", sans-serif;
 
   --radius-ctl: 6px;
   --radius-card: 8px;
