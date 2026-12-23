@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WaLink } from "@/features/settings/ContactLinks";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
@@ -15,7 +15,10 @@ const err = "mt-1.5 flex gap-1.5 text-[15px] font-semibold text-error";
 
 type Outcome = { kind: "done"; ref: string | null } | { kind: "failed" } | { kind: "limit" } | null;
 
-export function QuoteForm() {
+/** Details of the signed-in customer, read on the server. Used only to fill boxes that are still empty. */
+export type KnownDetails = { fullName: string; phone: string; email: string; businessName: string; city: string; state: string; buyer: "" | "business" | "home" };
+
+export function QuoteForm({ known }: { known?: KnownDetails }) {
   const hydrated = useHydrated();
   const draft = useDraft();
   const items = useList();
@@ -24,6 +27,18 @@ export function QuoteForm() {
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>(null);
+
+  // Fill empty boxes once from the account. Anything already typed, or saved from before, is kept.
+  const filled = useRef(false);
+  useEffect(() => {
+    if (!known || !hydrated || filled.current) return;
+    filled.current = true;
+    const patch: Partial<typeof draft> = {};
+    for (const k of ["fullName", "phone", "email", "businessName", "city", "state", "buyer"] as const) {
+      if (!draft[k] && known[k]) Object.assign(patch, { [k]: known[k] });
+    }
+    if (Object.keys(patch).length) draftActions.set(patch);
+  }, [known, hydrated, draft]);
 
   if (!hydrated) return <p role="status" className="text-[18px]">Loading your list…</p>;
 
@@ -37,7 +52,10 @@ export function QuoteForm() {
           </p>
         )}
         <p className="mt-3 max-w-[34em] text-[18px] leading-[1.6] text-[#3d4a42]">We will call you with today’s rate. Keep this number if you need to ask about your request.</p>
-        <Link href="/products" className="btn btn-marigold mt-6">Back to products</Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {known && <Link href="/account/enquiries" className="btn btn-marigold">See it in my account</Link>}
+          <Link href="/products" className={known ? "btn btn-ghost-dark" : "btn btn-marigold"}>Back to products</Link>
+        </div>
       </div>
     );
   }
@@ -124,6 +142,7 @@ export function QuoteForm() {
         <h2 className="font-display text-[clamp(26px,2.6vw,36px)] font-semibold">
           Step {step + 1} of 4: {STEPS[step]?.label}
         </h2>
+        {known && step === 1 && <p className="mt-2 text-[16px] text-[#4a5750]">Filled in from your account. You can change anything here. It only changes this request.</p>}
 
         {step === 0 && (
           <section className="mt-5" aria-label="Your list">

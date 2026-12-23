@@ -3,6 +3,7 @@
 import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { createAdminSupabase } from "@/lib/supabase/admin";
+import { createServerSupabase } from "@/lib/supabase/server";
 import { enquirySchema, type FieldErrors } from "./schema";
 
 export type SubmitResult =
@@ -17,6 +18,16 @@ const hash = (value: string) => createHmac("sha256", process.env.SUPABASE_SECRET
 async function clientIp() {
   const h = await headers();
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+}
+
+/** The signed-in person's id, or null for a guest (or if the session cannot be read: guests may still send). */
+async function sessionUserId() {
+  try {
+    const { data } = await (await createServerSupabase()).auth.getUser();
+    return data.user?.id ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -38,6 +49,8 @@ export async function submitEnquiry(input: unknown): Promise<SubmitResult> {
   const d = parsed.data;
 
   try {
+    // A logged-in customer's id comes from the server session, never from the form.
+    const customerId = await sessionUserId();
     const db = createAdminSupabase();
     const [byPhone, byIp] = await Promise.all([
       db.rpc("use_limit", { p_key: `enquiry:phone:${hash(d.phone)}`, p_max: 5, p_seconds: HOUR }),
@@ -64,6 +77,7 @@ export async function submitEnquiry(input: unknown): Promise<SubmitResult> {
         message: d.note || null,
       },
       p_items: d.items.map((i) => ({ slug: i.slug, product_name: i.name, quantity: i.quantity, unit: i.unit })),
+      p_customer: customerId,
     });
     if (error || !data) {
       console.error(`[enquiry] save failed: ${error?.code ?? "no reference"}`);

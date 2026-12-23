@@ -10,7 +10,7 @@ import { company } from "./company";
 import { divisions } from "./catalogue";
 import { isDev } from "@/lib/env";
 
-export const builtRoutes = new Set<string>(["/", "/products", "/quote", "/login", "/signup", "/forgot-password", "/reset-password", "/account"]);
+export const builtRoutes = new Set<string>(["/", "/products", "/quote", "/login", "/signup", "/forgot-password", "/reset-password", "/account", "/account/enquiries", "/account/profile", "/about", "/contact", "/privacy", "/terms"]);
 
 export type MenuLink = {
   label: string;
@@ -43,6 +43,14 @@ export const frontPageLinks: MenuLink[] = [
   { label: "Visit us", hi: "दुकान पर आइए", href: "/#visit-shop" },
 ];
 
+/** Company pages for the footer. */
+export const companyLinks: MenuLink[] = [
+  { label: "About us", href: "/about" },
+  { label: "Contact us", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms of use", href: "/terms" },
+];
+
 /** The three divisions, as plain names for the footer. */
 export const divisionNames: string[] = divisions.map((d) => d.nameEn);
 
@@ -68,5 +76,5 @@ export const helpLinks: MenuLink[] = [
   { label: "Get a price", href: "/quote" },
   { label: "Where is my order?", href: "/track" },
   { label: "Complaint or return", href: "/support" },
-  { label: "Ask us to call back", href: "/contact" },
+  { label: "Contact us", href: "/contact" },
 ];

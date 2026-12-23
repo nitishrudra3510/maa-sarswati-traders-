@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { company } from "@/config/company";
 import { getContact } from "@/features/settings/queries";
-import { divisionNames, frontPageLinks, visibleLinks } from "@/config/menu";
+import { companyLinks, divisionNames, frontPageLinks, visibleLinks } from "@/config/menu";
 
 const link = "inline-flex min-h-11 items-center no-underline hover:underline hover:underline-offset-4";
 
@@ -12,10 +13,11 @@ const link = "inline-flex min-h-11 items-center no-underline hover:underline hov
 export async function SiteFooter() {
   const c = await getContact();
   const links = visibleLinks(frontPageLinks);
+  const company_ = visibleLinks(companyLinks);
   return (
     <footer className="on-dark bg-forest text-white">
       <div className="px-page py-[clamp(44px,6vw,80px)]">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
           <div>
             <p className="flex items-center gap-3">
               <Image src="/logo.jpg" alt="" width={48} height={48} className="size-12 flex-none rounded-full object-cover" />
@@ -60,6 +62,21 @@ export async function SiteFooter() {
                     <a href={l.href} className={link}>
                       {l.label}
                     </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {company_.length > 0 && (
+            <nav aria-label="Company">
+              <h2 className="text-[15px] font-semibold tracking-[.16em] text-cream-text uppercase">Company</h2>
+              <ul className="mt-3">
+                {company_.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={link}>
+                      {l.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

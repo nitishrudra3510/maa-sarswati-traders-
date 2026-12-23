@@ -1,35 +1,47 @@
 import Link from "next/link";
-import { connection } from "next/server";
-import { redirect } from "next/navigation";
+import { AccountShell, panel } from "@/features/account/AccountShell";
+import { EnquiryCards } from "@/features/account/EnquiryCards";
+import { listOwnEnquiries, requireCustomer } from "@/features/account/server";
 import { LogoutButton } from "@/features/auth/LogoutButton";
 import { ACCOUNT_TYPES } from "@/features/auth/schema";
-import { createServerSupabase } from "@/lib/supabase/server";
 
 export default async function AccountPage() {
-  // Personal data: never prepared ahead, only at request time.
-  await connection();
-  const supabase = await createServerSupabase();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login?next=/account");
-  const { data: profile } = await supabase.from("profiles").select("full_name, account_type, role").eq("id", data.user.id).maybeSingle();
-
+  const { db, user } = await requireCustomer("/account");
+  const [{ data: profile }, enquiries] = await Promise.all([
+    db.from("profiles").select("full_name, account_type, role").eq("id", user.id).maybeSingle(),
+    listOwnEnquiries(db, user.id, 3),
+  ]);
   const name = profile?.full_name.trim() || "";
   const type = ACCOUNT_TYPES.find((t) => t.value === profile?.account_type)?.label;
   const isStaff = profile?.role === "staff" || profile?.role === "owner";
 
   return (
-    <main id="main" className="min-h-dvh bg-cream pt-[calc(72px+clamp(28px,5vw,64px))] pb-16 text-dark lg:pt-[calc(84px+clamp(28px,5vw,64px))]">
-      <div className="px-page">
-        <h1 className="font-display text-[clamp(32px,4vw,52px)] leading-[1.1] font-bold">{name ? `Welcome, ${name}` : "Welcome"}</h1>
-        {type && <p className="mt-2 text-[18px] text-[#3d4a42]">Account type: {type}</p>}
-        <p className="mt-4 max-w-[34em] text-[18px] leading-[1.6]">Your account is ready. For now you can browse products and ask for a quote. Your past requests will show here soon.</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/products" className="btn btn-marigold">Browse products</Link>
-          <Link href="/quote" className="btn btn-ghost-dark">Get a quote</Link>
-          {isStaff && <Link href="/admin" className="btn btn-ghost-dark">Go to admin</Link>}
-          <LogoutButton />
-        </div>
+    <AccountShell current="/account" title={name ? `Welcome, ${name}` : "My account"} intro={type ? `Account type: ${type}` : undefined}>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/quote" className="btn btn-marigold">Get a new quote</Link>
+        <Link href="/products" className="btn btn-ghost-dark">Browse products</Link>
+        {isStaff && <Link href="/admin" className="btn btn-ghost-dark">Go to admin</Link>}
+        <LogoutButton />
       </div>
-    </main>
+
+      <section aria-labelledby="latest-h" className="mt-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+          <h2 id="latest-h" className="font-display text-[clamp(24px,2.4vw,32px)] font-semibold">Latest enquiries</h2>
+          {enquiries && enquiries.length > 0 && <Link href="/account/enquiries" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">See all</Link>}
+        </div>
+        <div className="mt-4 max-w-[48em]">
+          {enquiries === null ? (
+            <p role="alert" className={panel}>We could not load your enquiries. Please try again in a few minutes.</p>
+          ) : enquiries.length === 0 ? (
+            <div className={panel}>
+              <p className="text-[18px]">You have not sent a quote request yet.</p>
+              <Link href="/products" className="btn btn-marigold mt-4">Choose products</Link>
+            </div>
+          ) : (
+            <EnquiryCards rows={enquiries} />
+          )}
+        </div>
+      </section>
+    </AccountShell>
   );
 }

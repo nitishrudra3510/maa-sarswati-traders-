@@ -9,6 +9,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/`, priority: 1 },
     { url: `${base}/products`, priority: 0.9 },
     { url: `${base}/quote`, priority: 0.7 },
+    { url: `${base}/about`, priority: 0.5 },
+    { url: `${base}/contact`, priority: 0.5 },
+    { url: `${base}/privacy`, priority: 0.3 },
+    { url: `${base}/terms`, priority: 0.3 },
   ];
   const products = await listProducts();
   if (!products.ok) return pages; // the pages above still help; products return on the next build
