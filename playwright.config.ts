@@ -5,9 +5,14 @@ const PORT = Number(process.env.PORT ?? 3100);
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  fullyParallel: true,
+  // Most specs write to one remote Supabase project (users, enquiries, products), so they run one at a time.
+  // Parallel runs made calls slow and timed out at random. No retries: a real failure must show.
+  fullyParallel: false,
+  workers: 1,
+  timeout: 90_000,
+  expect: { timeout: 10_000 },
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  retries: 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,

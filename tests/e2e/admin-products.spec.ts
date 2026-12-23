@@ -55,6 +55,15 @@ async function uploadPhoto(page: Page, file: Photo, alt: string, expectedCount?:
   await page.locator("#photo-file").setInputFiles(file);
   await page.locator("#photo-alt").fill(alt);
   await page.getByRole("button", { name: "Upload photo" }).click();
+  // If the server refuses the file, say why (the page shows the storage status code, never keys).
+  if (expectedCount !== undefined) {
+    const refused = page.locator('[role="alert"]').filter({ hasText: /photo storage refused|Could not save the photo/ });
+    const failed = await Promise.race([
+      refused.first().waitFor({ timeout: 20_000 }).then(() => true).catch(() => false),
+      expect(page.getByLabel(/^Description of photo \d/)).toHaveCount(expectedCount, { timeout: 20_000 }).then(() => false).catch(() => false),
+    ]);
+    if (failed) throw new Error(`Upload refused: ${(await refused.first().innerText()).replace(/\s+/g, " ")}`);
+  }
   if (expectedCount !== undefined) await expect(page.getByLabel(/^Description of photo \d/)).toHaveCount(expectedCount);
 }
 
