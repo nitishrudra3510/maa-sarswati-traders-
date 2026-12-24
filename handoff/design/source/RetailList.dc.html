@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My list, B2C</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&amp;family=Baloo+2:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.ms{width:100%;container-type:inline-size;background:#fff;color:#1a2233;font-family:'Anek Latin','Baloo 2',system-ui,sans-serif;font-size:17px;line-height:1.5}
+.ms *{box-sizing:border-box;min-width:0}
+.ms h1,.ms h2,.ms h3,.ms h4,.ms p,.ms ul,.ms ol,.ms dl,.ms dd{margin:0;padding:0;list-style:none}
+.ms h1{font-size:clamp(34px,4.2cqw,58px);line-height:1.05;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.ms h2{font-size:clamp(27px,2.9cqw,40px);line-height:1.1;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.ms h3{font-size:21px;line-height:1.25;font-weight:700}
+.ms button,.ms input,.ms select,.ms textarea{font:inherit;color:inherit}
+.ms a{color:inherit}.ms .s{padding:clamp(36px,5cqw,76px) max(18px,5cqw)}.ms .sm{padding:24px max(18px,5cqw)}
+.ms .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--m,240px)),1fr))}
+.ms .r{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.ms .sp{justify-content:space-between}
+.ms .k{display:flex;flex-direction:column;gap:12px}.ms .lead{font-size:20px;max-width:38em}
+.ms .m{color:#4b566b}.ms .sml{font-size:15px}
+.ms .b{display:inline-block;min-height:48px;padding:11px 22px;border:2px solid #16306b;border-radius:6px;background:#16306b;color:#fff;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.ms .b:hover{filter:brightness(1.12)}.ms .o{background:transparent;color:#16306b}.ms .y{background:#f5b81c;border-color:#f5b81c;color:#1a2233}.ms .w{background:#fff;border-color:#fff;color:#1a2233}.ms .wo{background:transparent;border-color:#fff;color:#fff}.ms .gr{background:#17693a;border-color:#17693a}
+.ms .c{background:#fff;border:1px solid #cfd5e0;border-radius:8px;padding:20px}
+.ms .ln{border-top:1px solid #cfd5e0;padding:14px 0}.ms .chip{display:inline-block;padding:4px 10px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap}
+.ms label{display:block;font-weight:600;font-size:16px}.ms .f{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #7f8aa0;border-radius:6px;background:#fff;font-weight:400}
+.ms summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0;min-height:48px}.ms details{border-top:1px solid #cfd5e0}.ms details p{padding:0 0 18px;max-width:44em}
+.ms .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:var(--tw,640px);background:#fff;border:1px solid #cfd5e0;border-radius:8px}.ms .t th,.ms .t td{text-align:left;padding:13px 14px;border-bottom:1px solid #dfe3ea;vertical-align:top}.ms .t thead th{background:#eef1f6;font-size:15px}.ms .t tbody tr:last-child td,.ms .t tbody tr:last-child th{border-bottom:0}
+.ms .x{overflow-x:auto}.ms :focus-visible{outline:3px solid #f5b81c;outline-offset:2px}
+.ms .bar{display:none}.ms .two{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:flex-start}.ms .two>*{flex:1 1 320px}
+.ms .b,.ms .sg,.ms a.c{transition:transform .2s,box-shadow .2s,background .2s}.ms .b:active{transform:scale(.97)}.ms article:hover .sg,.ms a:hover>.sg{transform:translateY(-5px)}.ms a.c:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(15,31,71,.14)}
+.ms .sh>*{position:relative;overflow:hidden;border-radius:6px}.ms .sh>*::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#aeb6c4 0 8px,#7d879a 8px 10px);border-bottom:8px solid #f5b81c;transform:translateY(-102%);animation:shut 1s cubic-bezier(.7,0,.2,1) backwards}
+.ms .sh>*:nth-child(1)::after{animation-delay:.25s}.ms .sh>*:nth-child(2)::after{animation-delay:.5s}.ms .sh>*:nth-child(3)::after{animation-delay:.4s}.ms .sh>*:nth-child(4)::after{animation-delay:.65s}.ms .sh>*:nth-child(5)::after{animation-delay:.8s}.ms .sh>*:nth-child(6)::after{animation-delay:.9s}.ms .sh>*:nth-child(7)::after{animation-delay:1.05s}
+@keyframes shut{from{transform:none}}@keyframes rise{from{opacity:0;transform:translateY(34px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ms .up{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@supports (animation-timeline:view()){.ms main>.s:not(:first-child)>*,.ms .rv{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (prefers-reduced-motion:reduce){.ms *,.ms *::before,.ms *::after{animation:none!important;transition:none!important}}
+.ms .mo{display:none!important}
+@container (max-width:900px){.ms .mo{display:inline-flex!important}.ms .de{display:none!important}.ms .logo{flex:1 1 150px!important}}
+.ms .ad h2{font-size:23px}
+@container (max-width:700px){.ms .hs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:0 18px 8px 0;gap:14px!important}.ms .hs>*{flex:0 0 78%;scroll-snap-align:start}.ms .an{flex-direction:row!important;overflow-x:auto;flex:1 1 100%!important}.ms .an>*{flex:none;white-space:nowrap}.ms .q2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ms .q2 a{padding:12px 0!important}.ms .pg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}.ms .pg p{font-size:15px}.ms .pg .b{padding:11px 6px}.ms .bar{display:flex;position:sticky;bottom:0;z-index:5}}
+</style>
+</helmet>
+<div class="ms"><dc-import name="SiteHeader" active="" mode="home" hint-size="100%,170px"></dc-import>
+<main><nav aria-label="Breadcrumb" class="sm sml r" style="gap: 8px; padding-bottom: 0"><a class="" href="HomeRetail.dc.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">My list</span></nav><section class="s" style="padding-top: 20px"><h1>My list</h1><p class="lead" style="margin-top: 8px">Check the items, leave your number, and we will call you with today’s rate.</p><div class="two" style="margin-top: 28px"><div><h2>2 items</h2><div style="margin-top: 14px"><div class="r ln"><span style="flex: 1 1 160px"><b style="font-size: 19px">Rice</b><br><span class="m sml">Agricultural products</span></span><span class="r" style="gap: 8px"><input class="f" aria-label="Quantity of Rice" type="number" value="10" style="width: 96px; margin: 0"><select class="f" aria-label="Unit for Rice" style="width: 120px; margin: 0"><option>kg</option><option>quintal</option><option>tonne</option><option>bags</option></select><button type="button" style="background: none; border: 0; min-height: 44px; padding: 8px; text-decoration: underline; cursor: pointer" aria-label="Remove Rice">Remove</button></span></div><div class="r ln"><span style="flex: 1 1 160px"><b style="font-size: 19px">Arhar dal</b><br><span class="m sml">Agricultural products</span></span><span class="r" style="gap: 8px"><input class="f" aria-label="Quantity of Arhar dal" type="number" value="5" style="width: 96px; margin: 0"><select class="f" aria-label="Unit for Arhar dal" style="width: 120px; margin: 0"><option>kg</option><option>quintal</option><option>tonne</option><option>bags</option></select><button type="button" style="background: none; border: 0; min-height: 44px; padding: 8px; text-decoration: underline; cursor: pointer" aria-label="Remove Arhar dal">Remove</button></span></div></div><div class="r" style="margin-top: 12px"><a class="b o" href="Products.dc.html">Add more</a><button type="button" class="b o" >Save this list</button></div></div><div><sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="c k" role="status" style="background: #e1f3e6"><h2>List received</h2><p>We will call you with the rate. Demo screen: nothing was actually sent.</p><a class="b" href="HomeRetail.dc.html">Back to home</a></div></sc-if><sc-if value="{{todo}}" hint-placeholder-val="{{ true }}"><form onSubmit="{{send}}" class="g" style="--m: 200px"><div><label for="f32-your-name">Your name</label><input class="f" id="f32-your-name" type="text" placeholder=""></div><div><label for="f33-phone-number">Phone number</label><input class="f" id="f33-phone-number" type="tel" placeholder=""></div><div><label for="f34-village-or-area">Village or area</label><input class="f" id="f34-village-or-area" type="text" placeholder=""></div><div><label for="f35-how-do-you-want-it">How do you want it?</label><select class="f" id="f35-how-do-you-want-it"><option>I will pick up</option><option>Ask me about delivery</option></select></div><div><label for="f36-best-time-to-call">Best time to call</label><select class="f" id="f36-best-time-to-call"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div><div style="grid-column: 1 / -1"><label for="f37-note">Note</label><textarea class="f" id="f37-note" rows="4" placeholder=""></textarea></div><div style="grid-column: 1 / -1"><button type="submit" class="b gr" style="width: 100%">Send my list</button></div></form></sc-if></div></div></section></main>
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+<div class="de" style="position: sticky; bottom: 18px; z-index: 6; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 18px"><dc-import name="HelpBox" hint-size="320px,52px"></dc-import></div><nav class="bar" aria-label="Quick links" style="background: #ffffff; border-top: 1px solid #cfd5e0; justify-content: space-between; padding: 4px 8px"><a href="HomeRetail.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Home</a><a href="Products.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Products</a><a href="AiChat.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Ask AI</a><a href="RetailList.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">My list</a><a href="Contact.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Call</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1609}}'>
+class Component extends DCLogic {
+state = { d: false };
+vals() { return { done: this.state.d, todo: !this.state.d, send: e => { e.preventDefault(); this.setState({ d: true }); } }; }
+renderVals() { return { stop: e => e.preventDefault(), ...this.vals() }; }
+}
+</script>
+</body>
+</html>

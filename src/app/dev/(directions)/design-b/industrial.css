@@ -1,0 +1,89 @@
+/* Direction B, "Industrial". Scoped to .db. */
+/* In the components layer, so Tailwind utilities such as `hidden lg:inline-flex` still win. */
+@layer components {
+.db {
+  --n: #0e1f3d;      /* dark navy */
+  --n2: #172c52;     /* navy, raised */
+  --st: #e6eaf0;     /* steel grey */
+  --o: #e8590c;      /* orange: fills, large text, navy text on top */
+  --ot: #c2410c;     /* orange for small text on white (5.2:1) */
+  --ink: #0e1f3d;
+  --muted: #4a5568;
+  --rule: #c5cdd8;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-plex), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.db :focus-visible { outline: 3px solid var(--n); outline-offset: 2px; }
+.db .db-dark :focus-visible { outline-color: var(--o); }
+.db :lang(hi) { font-family: var(--font-plex), sans-serif; line-height: 1.45; }
+.db .wide {
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.db .label {
+  font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* buttons: square, heavy */
+.db-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .75em;
+  min-height: 52px; padding: 12px 24px; border: 2px solid transparent;
+  font-weight: 700; font-size: 17px; line-height: 1.2; text-decoration: none;
+  transition: transform .15s ease, background-color .15s, color .15s;
+}
+.db-btn:active { transform: scale(.97); }
+.db-btn-o { background: var(--o); color: var(--n); }
+.db-btn-o:hover { background: #ff7a2e; }
+.db-btn-n { background: var(--n); color: #fff; }
+.db-btn-n:hover { background: var(--n2); }
+.db-btn-line { border-color: currentColor; }
+.db-btn-line:hover { background: var(--n); color: #fff; }
+.db-dark .db-btn-line:hover { background: #fff; color: var(--n); }
+.db-btn .arr, .db-cell .arr { display: inline-block; transition: transform .2s ease; }
+.db-btn:hover .arr, .db-cell:hover .arr { transform: translateX(4px); }
+
+/* nav: orange bar slides in under the item */
+.db-nav a { position: relative; display: flex; align-items: center; padding-inline: 22px; text-decoration: none; font-weight: 600; }
+.db-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--o);
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.db-nav a:hover::after { transform: scaleX(1); }
+
+/* faint 12-column grid behind the hero */
+.db-grid-bg {
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), #e6eaf0 calc(100% / 12 - 1px) calc(100% / 12));
+}
+
+/* ---------- Signature: the load stack drops into place, bottom row first ---------- */
+.db-block {
+  animation: db-drop .75s cubic-bezier(.3, 1.35, .5, 1) backwards;
+  animation-delay: var(--bd, .2s);
+}
+@keyframes db-drop { from { transform: translateY(-140%); opacity: 0; } 30% { opacity: 1; } }
+.db-base { animation: db-slide .8s cubic-bezier(.2, .8, .2, 1) backwards .05s; }
+@keyframes db-slide { from { transform: translateX(-30%); opacity: 0; } }
+
+.db-rise { animation: db-rise .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: var(--d, 0s); }
+@keyframes db-rise { from { opacity: 0; transform: translateY(22px); } }
+
+/* product cells: orange bar grows along the bottom on hover */
+.db-cell { position: relative; }
+.db-cell::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--o);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+@media (hover: hover) { .db-cell:hover::after { transform: scaleX(1); } }
+.db-cell-in { animation: db-rise .45s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: var(--d, 0s); }
+
+.db details > summary { list-style: none; }
+.db details > summary::-webkit-details-marker { display: none; }
+.db details[open] > div { animation: db-rise .25s ease; }
+}

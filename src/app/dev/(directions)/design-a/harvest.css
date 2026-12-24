@@ -1,0 +1,96 @@
+/* Direction A, "Harvest". Scoped to .da so it never leaks into the rest of the site. */
+/* In the components layer, so Tailwind utilities such as `hidden lg:inline-flex` still win. */
+@layer components {
+.da {
+  --g: #12372a;       /* deep green */
+  --g2: #1c4a39;      /* green, raised */
+  --m: #f2a900;       /* marigold */
+  --w: #fbf8f1;       /* warm white */
+  --s: #f1e8d6;       /* sand, alternate */
+  --c: #a8432a;       /* clay */
+  --ink: #12372a;
+  --muted: #4f5a52;
+  --line: #ddd3bf;
+  background: var(--w);
+  color: var(--ink);
+  font-family: var(--font-mukta), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.da :focus-visible { outline: 3px solid var(--g); outline-offset: 3px; }
+.da .da-dark :focus-visible { outline-color: var(--m); }
+.da :lang(hi) { font-family: var(--font-tiro), var(--font-mukta), serif; line-height: 1.4; }
+.da .serif {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.da h1, .da h2, .da h3 { font-weight: 500; }
+
+/* buttons: soft pills */
+.da-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 52px; padding: 12px 26px; border-radius: 999px;
+  font-weight: 700; font-size: 17px; line-height: 1.2; text-decoration: none;
+  transition: transform .2s var(--ease-rise), background-color .2s;
+}
+.da-btn:active { transform: scale(.97); }
+.da-btn-m { background: var(--m); color: var(--g); }
+.da-btn-m:hover { background: #ffbe1f; }
+.da-btn-g { background: var(--g); color: var(--w); }
+.da-btn-g:hover { background: var(--g2); }
+.da-btn .arr { transition: transform .25s var(--ease-rise); }
+.da-btn:hover .arr, .da-link:hover .arr, .da-row:hover .arr { transform: translateX(5px); }
+
+/* nav underline grows from the left */
+.da-nav a { position: relative; padding-block: 12px; text-decoration: none; font-weight: 600; }
+.da-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--c);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-rise);
+}
+.da-nav a:hover::after { transform: scaleX(1); }
+
+/* ---------- Signature: wheat grows, then sways ---------- */
+.da-stalk {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: da-grow 1.4s var(--ease-rise) backwards;
+  animation-delay: var(--gd, .2s);
+}
+.da-head {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: da-sway 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--gd, .2s) + 1.4s);
+}
+.da-sun { animation: da-sunrise 2s var(--ease-rise) backwards .1s; }
+.da-hill { animation: da-hill 1.2s var(--ease-rise) backwards; animation-delay: var(--hd, 0s); }
+@keyframes da-grow { from { transform: scaleY(0); } }
+@keyframes da-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes da-sunrise { from { transform: translateY(70px); opacity: 0; } }
+@keyframes da-hill { from { transform: translateY(40px); } }
+
+/* hero text rises line by line */
+.da-rise { animation: da-rise .9s var(--ease-rise) backwards; animation-delay: var(--d, 0s); }
+@keyframes da-rise { from { opacity: 0; transform: translateY(28px); } }
+
+/* division rows: sand sweeps in from the left on hover */
+.da-row { position: relative; isolation: isolate; }
+.da-row::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--s);
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-rise);
+}
+@media (hover: hover) { .da-row:hover::before { transform: scaleX(1); } }
+
+.da-chip { transition: transform .2s var(--ease-rise), background-color .2s; }
+.da-chip:hover { transform: translateY(-2px); background: #fff; }
+
+/* preview menu */
+.da details > summary { list-style: none; }
+.da details > summary::-webkit-details-marker { display: none; }
+.da details[open] > div { animation: da-rise .3s var(--ease-rise); }
+
+@media (prefers-reduced-motion: reduce) {
+  .da-row::before, .da-nav a::after { transition: none; }
+}
+}

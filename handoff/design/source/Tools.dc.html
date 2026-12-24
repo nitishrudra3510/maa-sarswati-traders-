@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calculators</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&amp;family=Baloo+2:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.ms{width:100%;container-type:inline-size;background:#fff;color:#1a2233;font-family:'Anek Latin','Baloo 2',system-ui,sans-serif;font-size:17px;line-height:1.5}
+.ms *{box-sizing:border-box;min-width:0}
+.ms h1,.ms h2,.ms h3,.ms h4,.ms p,.ms ul,.ms ol,.ms dl,.ms dd{margin:0;padding:0;list-style:none}
+.ms h1{font-size:clamp(34px,4.2cqw,58px);line-height:1.05;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.ms h2{font-size:clamp(27px,2.9cqw,40px);line-height:1.1;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.ms h3{font-size:21px;line-height:1.25;font-weight:700}
+.ms button,.ms input,.ms select,.ms textarea{font:inherit;color:inherit}
+.ms a{color:inherit}.ms .s{padding:clamp(36px,5cqw,76px) max(18px,5cqw)}.ms .sm{padding:24px max(18px,5cqw)}
+.ms .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--m,240px)),1fr))}
+.ms .r{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.ms .sp{justify-content:space-between}
+.ms .k{display:flex;flex-direction:column;gap:12px}.ms .lead{font-size:20px;max-width:38em}
+.ms .m{color:#4b566b}.ms .sml{font-size:15px}
+.ms .b{display:inline-block;min-height:48px;padding:11px 22px;border:2px solid #16306b;border-radius:6px;background:#16306b;color:#fff;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.ms .b:hover{filter:brightness(1.12)}.ms .o{background:transparent;color:#16306b}.ms .y{background:#f5b81c;border-color:#f5b81c;color:#1a2233}.ms .w{background:#fff;border-color:#fff;color:#1a2233}.ms .wo{background:transparent;border-color:#fff;color:#fff}.ms .gr{background:#17693a;border-color:#17693a}
+.ms .c{background:#fff;border:1px solid #cfd5e0;border-radius:8px;padding:20px}
+.ms .ln{border-top:1px solid #cfd5e0;padding:14px 0}.ms .chip{display:inline-block;padding:4px 10px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap}
+.ms label{display:block;font-weight:600;font-size:16px}.ms .f{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #7f8aa0;border-radius:6px;background:#fff;font-weight:400}
+.ms summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0;min-height:48px}.ms details{border-top:1px solid #cfd5e0}.ms details p{padding:0 0 18px;max-width:44em}
+.ms .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:var(--tw,640px);background:#fff;border:1px solid #cfd5e0;border-radius:8px}.ms .t th,.ms .t td{text-align:left;padding:13px 14px;border-bottom:1px solid #dfe3ea;vertical-align:top}.ms .t thead th{background:#eef1f6;font-size:15px}.ms .t tbody tr:last-child td,.ms .t tbody tr:last-child th{border-bottom:0}
+.ms .x{overflow-x:auto}.ms :focus-visible{outline:3px solid #f5b81c;outline-offset:2px}
+.ms .bar{display:none}.ms .two{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:flex-start}.ms .two>*{flex:1 1 320px}
+.ms .b,.ms .sg,.ms a.c{transition:transform .2s,box-shadow .2s,background .2s}.ms .b:active{transform:scale(.97)}.ms article:hover .sg,.ms a:hover>.sg{transform:translateY(-5px)}.ms a.c:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(15,31,71,.14)}
+.ms .sh>*{position:relative;overflow:hidden;border-radius:6px}.ms .sh>*::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#aeb6c4 0 8px,#7d879a 8px 10px);border-bottom:8px solid #f5b81c;transform:translateY(-102%);animation:shut 1s cubic-bezier(.7,0,.2,1) backwards}
+.ms .sh>*:nth-child(1)::after{animation-delay:.25s}.ms .sh>*:nth-child(2)::after{animation-delay:.5s}.ms .sh>*:nth-child(3)::after{animation-delay:.4s}.ms .sh>*:nth-child(4)::after{animation-delay:.65s}.ms .sh>*:nth-child(5)::after{animation-delay:.8s}.ms .sh>*:nth-child(6)::after{animation-delay:.9s}.ms .sh>*:nth-child(7)::after{animation-delay:1.05s}
+@keyframes shut{from{transform:none}}@keyframes rise{from{opacity:0;transform:translateY(34px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ms .up{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@supports (animation-timeline:view()){.ms main>.s:not(:first-child)>*,.ms .rv{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (prefers-reduced-motion:reduce){.ms *,.ms *::before,.ms *::after{animation:none!important;transition:none!important}}
+.ms .mo{display:none!important}
+@container (max-width:900px){.ms .mo{display:inline-flex!important}.ms .de{display:none!important}.ms .logo{flex:1 1 150px!important}}
+.ms .ad h2{font-size:23px}
+@container (max-width:700px){.ms .hs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:0 18px 8px 0;gap:14px!important}.ms .hs>*{flex:0 0 78%;scroll-snap-align:start}.ms .an{flex-direction:row!important;overflow-x:auto;flex:1 1 100%!important}.ms .an>*{flex:none;white-space:nowrap}.ms .q2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ms .q2 a{padding:12px 0!important}.ms .pg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}.ms .pg p{font-size:15px}.ms .pg .b{padding:11px 6px}.ms .bar{display:flex;position:sticky;bottom:0;z-index:5}}
+</style>
+</helmet>
+<div class="ms"><dc-import name="SiteHeader" active="" mode="business" hint-size="100%,170px"></dc-import>
+<main><nav aria-label="Breadcrumb" class="sm sml r" style="gap: 8px; padding-bottom: 0"><a class="" href="Main.dc.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Calculators</span></nav><section class="s" style="padding-top: 20px"><h1>Calculators</h1><p class="lead" style="margin-top: 8px">Quick sums for weight and quantity. Results are estimates.</p><div class="g" style="--m: 320px; margin-top: 28px; align-items: start">
+<div class="c k"><h2>Bags to quintal</h2><div class="g" style="--m: 140px"><div><label for="bn">Number of bags</label><input class="f" id="bn" type="number" min="0" value="{{bn}}" onChange="{{setBn}}"></div><div><label for="bw">Weight per bag, kg</label><input class="f" id="bw" type="number" min="0" value="{{bw}}" onChange="{{setBw}}"></div></div><p aria-live="polite" style="font-size: 34px; font-weight: 700; line-height: 1.2">{{q}} quintal</p><p>{{kg}} kg, or {{tn}} tonne</p></div>
+<div class="c k"><h2>Sariya weight</h2><div class="g" style="--m: 120px"><div><label for="d">Bar size, mm</label><select class="f" id="d" onChange="{{setD}}" value="{{d}}"><option>8</option><option>10</option><option>12</option><option>16</option><option>20</option><option>25</option></select></div><div><label for="len">Length, metres</label><input class="f" id="len" type="number" min="0" value="{{l}}" onChange="{{setL}}"></div><div><label for="rn">Number of rods</label><input class="f" id="rn" type="number" min="0" value="{{rn}}" onChange="{{setR}}"></div></div><p aria-live="polite" style="font-size: 34px; font-weight: 700; line-height: 1.2">{{sw}} kg</p><p>Formula: size × size ÷ 162 gives kg per metre.</p></div>
+<div class="c k"><h2>Total cost</h2><div class="g" style="--m: 140px"><div><label for="cq">Quantity</label><input class="f" id="cq" type="number" min="0" value="{{cq}}" onChange="{{setCq}}"></div><div><label for="cr">Rate you were quoted, ₹</label><input class="f" id="cr" type="number" min="0" value="{{cr}}" onChange="{{setCr}}"></div><div><label for="cg">GST, %</label><input class="f" id="cg" type="number" min="0" value="{{cg}}" onChange="{{setCg}}"></div></div><p aria-live="polite" style="font-size: 34px; font-weight: 700; line-height: 1.2">₹ {{ct}}</p><p>Freight and unloading are not included.</p></div>
+<div class="c k"><h2>Land area</h2><div><label for="ac">Area in acres</label><input class="f" id="ac" type="number" min="0" value="{{ac}}" onChange="{{setAc}}"></div><p aria-live="polite" style="font-size: 34px; font-weight: 700; line-height: 1.2">{{dec}} decimal</p><p>{{sqf}} square feet, or {{hec}} hectare. Bigha and katha differ by district.</p></div>
+<div class="c k"><h2>Grain after drying</h2><div class="g" style="--m: 120px"><div><label for="gw">Weight, quintal</label><input class="f" id="gw" type="number" min="0" value="{{gw}}" onChange="{{setGw}}"></div><div><label for="m1">Moisture now, %</label><input class="f" id="m1" type="number" min="0" value="{{m1}}" onChange="{{setM1}}"></div><div><label for="m2">After drying, %</label><input class="f" id="m2" type="number" min="0" value="{{m2}}" onChange="{{setM2}}"></div></div><p aria-live="polite" style="font-size: 34px; font-weight: 700; line-height: 1.2">{{dry}} quintal</p><p>Only water loss is counted, not cleaning loss.</p></div>
+<div class="c k"><h2>Monthly instalment</h2><div class="g" style="--m: 120px"><div><label for="la">Loan amount, ₹</label><input class="f" id="la" type="number" min="0" value="{{la}}" onChange="{{setLa}}"></div><div><label for="li">Interest a year, %</label><input class="f" id="li" type="number" min="0" value="{{li}}" onChange="{{setLi}}"></div><div><label for="ln">Months</label><input class="f" id="ln" type="number" min="1" value="{{ln}}" onChange="{{setLn}}"></div></div><p aria-live="polite" style="font-size: 34px; font-weight: 700; line-height: 1.2">₹ {{emi}}</p><p>For planning a house loan. Your bank’s figure is final.</p></div></div></section><section class="s" style="background: #f5b81c"><div class="r sp"><h2 style="flex: 1 1 320px">Got your quantity? Get the rate.</h2><div class="r"><a class="b" href="Quote.dc.html">Request a quote</a><a class="b o" href="Rates.dc.html">See rates</a></div></div></section></main>
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+<div class="de" style="position: sticky; bottom: 18px; z-index: 6; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 18px"><dc-import name="HelpBox" hint-size="320px,52px"></dc-import></div><nav class="bar" aria-label="Quick links" style="background: #ffffff; border-top: 1px solid #cfd5e0; justify-content: space-between; padding: 4px 8px"><a href="Main.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Home</a><a href="Products.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Products</a><a href="AiChat.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Ask AI</a><a href="Quote.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">My list</a><a href="Contact.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Call</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2034}}'>
+class Component extends DCLogic {
+state = { bn: 40, bw: 50, d: 12, l: 12, rn: 10, cq: 0, cr: 0, cg: 0, ac: 1, gw: 20, m1: 16, m2: 12, la: 500000, li: 9, ln: 120 };
+vals() { const s = this.state, n = k => +s[k] || 0, f = (v, p = 2) => v.toLocaleString('en-IN', { maximumFractionDigits: p }), on = k => e => this.setState({ [k]: e.target.value }), kg = n('bn') * n('bw');
+return { ...s, setBn: on('bn'), setBw: on('bw'), setD: on('d'), setL: on('l'), setR: on('rn'), setCq: on('cq'), setCr: on('cr'), setCg: on('cg'), kg: f(kg), q: f(kg / 100), tn: f(kg / 1000, 3), sw: f(n('d') * n('d') / 162 * n('l') * n('rn'), 1), setAc: on('ac'), setGw: on('gw'), setM1: on('m1'), setM2: on('m2'), setLa: on('la'), setLi: on('li'), setLn: on('ln'), dec: f(n('ac') * 100), sqf: f(n('ac') * 43560, 0), hec: f(n('ac') * 0.404686, 3), dry: n('m2') < 100 ? f(n('gw') * (100 - n('m1')) / (100 - n('m2'))) : '0', emi: (() => { const P = n('la'), i = n('li') / 1200, m = Math.max(1, n('ln')); return f(i ? P * i * Math.pow(1 + i, m) / (Math.pow(1 + i, m) - 1) : P / m, 0); })(), ct: f(n('cq') * n('cr') * (1 + n('cg') / 100)) }; }
+renderVals() { return { stop: e => e.preventDefault(), ...this.vals() }; }
+}
+</script>
+</body>
+</html>
