@@ -42,7 +42,7 @@ export function PhotoManager({ productId, images, ok, error, file, code }: { pro
             const src = publicPhotoUrl(img.path);
             return (
               <li key={img.id} className="grid gap-3 rounded-ctl border border-line p-3 sm:grid-cols-[120px_1fr]">
-                {src ? <Image src={src} alt={img.alt} width={240} height={240} unoptimized className="size-[120px] rounded-ctl bg-sand-soft object-cover" /> : <div className="size-[120px] bg-sand-soft" />}
+                {src ? <Image src={src} alt={img.alt} width={240} height={240} quality={70} className="size-[120px] rounded-ctl bg-sand-soft object-cover" /> : <div className="size-[120px] bg-sand-soft" />}
                 <div className="space-y-2">
                   <form action={savePhotoAlt} className="flex flex-wrap items-end gap-2">
                     <input type="hidden" name="image_id" value={img.id} />

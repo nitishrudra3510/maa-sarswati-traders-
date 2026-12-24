@@ -14,9 +14,15 @@ export type QueryResult<T> = { ok: true; data: T } | { ok: false; error: string 
 
 const publicClient = createPublicSupabase;
 
-async function safe<T>(label: string, run: () => Promise<T>): Promise<QueryResult<T>> {
+// Last good answer for each read, kept in memory. If Supabase is slow or down and the page cache has expired,
+// visitors still see the products from the last time it worked.
+const lastGood = new Map<string, unknown>();
+
+async function safe<T>(label: string, run: () => Promise<T>, key?: string): Promise<QueryResult<T>> {
   try {
-    return { ok: true, data: await run() };
+    const data = await run();
+    if (key) lastGood.set(key, data);
+    return { ok: true, data };
   } catch (err) {
     // Next.js uses errors to stop a prerender (for example "fetch() rejects when the prerender is
     // complete"). They are not failed reads: pass them on, so they are never turned into an error
@@ -24,6 +30,7 @@ async function safe<T>(label: string, run: () => Promise<T>): Promise<QueryResul
     unstable_rethrow(err);
     const error = err instanceof Error ? err.message : "Unknown error";
     console.error(`[products] ${label} failed: ${error}`);
+    if (key && lastGood.has(key)) return { ok: true, data: lastGood.get(key) as T };
     return { ok: false, error };
   }
 }
@@ -60,12 +67,12 @@ async function cachedDivisions() {
 
 /** Visible products, in shop order. Optionally only one division. */
 export function listProducts(divisionId?: string): Promise<QueryResult<Product[]>> {
-  return safe("listProducts", () => cachedProducts(divisionId ?? null));
+  return safe("listProducts", () => cachedProducts(divisionId ?? null), `listProducts:${divisionId ?? ""}`);
 }
 
 /** One visible product by slug. `data` is null when there is no such product. */
 export function getProductBySlug(slug: string): Promise<QueryResult<Product | null>> {
-  return safe("getProductBySlug", () => cachedProduct(slug));
+  return safe("getProductBySlug", () => cachedProduct(slug), `product:${slug}`);
 }
 
 export function listDivisions(): Promise<QueryResult<Division[]>> {
@@ -128,7 +135,7 @@ export function searchProducts(f: ProductFilters): Promise<QueryResult<Product[]
     if (!f.q) return cachedSearch(f);
     await connection();
     return runSearch(f);
-  });
+  }, f.q ? undefined : `search:${JSON.stringify(f)}`);
 }
 
 export function matchingIds(q: string): Promise<QueryResult<string[]>> {
@@ -155,7 +162,7 @@ async function cachedExtras(productId: string) {
 
 /** Photos and published rates of one product. Empty lists when the database has none. */
 export function getProductExtras(productId: string): Promise<QueryResult<{ images: ProductImageRow[]; rates: RateRow[] }>> {
-  return safe("getProductExtras", () => cachedExtras(productId));
+  return safe("getProductExtras", () => cachedExtras(productId), `extras:${productId}`);
 }
 
 /** Up to `limit` other visible products from the same division, in shop order. */

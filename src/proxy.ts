@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicSupabaseEnv } from "@/lib/supabase/env";
+import { supabaseFetch } from "@/lib/supabase/fetch";
 
 /**
  * Runs for /admin, /account and /reset-password. It keeps the Supabase session fresh (pages cannot write cookies) and tells
@@ -17,6 +18,8 @@ export async function proxy(request: NextRequest) {
   if (!env) return response;
 
   const supabase = createServerClient(env.url, env.key, {
+    global: { fetch: supabaseFetch },
+    db: { retry: false }, // the one retry lives in supabaseFetch
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(list) {

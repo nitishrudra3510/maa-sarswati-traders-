@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/site/ProductCard";
+import { ServiceNotice } from "@/components/site/ServiceNotice";
 import { WaLink } from "@/features/settings/ContactLinks";
 import {
   GROUPS,
@@ -157,18 +158,11 @@ function Shell({ children, filters }: { children: React.ReactNode; filters?: Fil
 function ErrorState() {
   return (
     <div className="px-page py-12">
-      <div className="max-w-[40em] rounded-[22px] border border-line bg-white p-8">
-        <h2 className="font-display text-[28px] font-semibold">The product list is not loading</h2>
-        <p className="mt-2 text-[18px] leading-[1.6] text-[#3d4a42]">Please try again in a minute. Or message us on WhatsApp and we will send you what you need.</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/products" className="btn btn-marigold">
-            Try again
-          </Link>
-          <WaLink text="Hello, please send me today's rates." className="btn btn-ghost-dark">
-            Ask on WhatsApp
-          </WaLink>
-        </div>
-      </div>
+      <ServiceNotice title="The product list is not loading">
+        <Link href="/products" className="btn btn-marigold">
+          Try again
+        </Link>
+      </ServiceNotice>
     </div>
   );
 }

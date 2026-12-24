@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { WaLink } from "@/features/settings/ContactLinks";
+import { CallLink, WaLink } from "@/features/settings/ContactLinks";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { unitName } from "@/features/products/filters";
@@ -260,7 +260,10 @@ export function QuoteForm({ known }: { known?: KnownDetails }) {
               {outcome.kind === "limit" ? "Too many requests from this phone or network in the last hour." : "We could not save your request."}
             </p>
             <p className="mt-1 text-[17px]">Your list and answers are kept. {outcome.kind === "limit" ? "Please try again later, or" : "Please try again, or"} send the list on WhatsApp.</p>
-            <WaLink text={listText} className="btn btn-ghost-dark mt-3">Send on WhatsApp</WaLink>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <WaLink text={listText} className="btn btn-ghost-dark">Send on WhatsApp</WaLink>
+              <CallLink prefix="Call " className="btn btn-ghost-dark" />
+            </div>
           </div>
         )}
 

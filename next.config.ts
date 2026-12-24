@@ -20,15 +20,15 @@ if (process.env.VERCEL_ENV === "production") {
 
 // Content Security Policy. Next.js adds small inline scripts and styles, so 'unsafe-inline' is needed
 // (a per-request nonce would make every page dynamic and slow). Images come from this site, data/blob
-// and the Supabase public storage; the browser talks to Supabase for sign-in.
+// only. The browser never contacts Supabase: photos go through /_next/image, sign-in and data go through the server.
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self'${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}${isDev ? " ws: http://localhost:*" : ""}`,
+  `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

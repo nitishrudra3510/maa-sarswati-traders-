@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check:contrast": "node scripts/check-contrast.mjs",
     "test": "playwright test",
+    "test:resilience": "node --test tests/unit/supabase-timeout.test.ts",
     "test:install": "playwright install chromium"
   },
   "dependencies": {
